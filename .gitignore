@@ -1,0 +1,53 @@
+# ── JavaScript / Node ──────────────────────────────────────────────────────
+node_modules/
+.npm/
+.pnp
+.pnp.js
+.yarn/
+.pnpm-store/
+
+# ── Build / dist outputs ────────────────────────────────────────────────────
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vite/
+.turbo/
+.cache/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.tox/
+
+# ── Env / secrets ───────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+
+# ── Dependency lock files (large, not meaningful diffs) ─────────────────────
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ── OS / editor noise ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Coverage / test artefacts ───────────────────────────────────────────────
+coverage/
+.nyc_output/
+htmlcov/
+*.lcov
