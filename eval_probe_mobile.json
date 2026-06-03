@@ -1,0 +1,21 @@
+{
+  "url": "http://localhost:5173/",
+  "channel": "chrome",
+  "http_status": 200,
+  "nav_error": "",
+  "screenshot": "eval_screenshot_mobile.png",
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "page_errors": [],
+  "console_errors_and_warnings": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "console_total": 4,
+  "network_errors": [],
+  "ok": false
+}

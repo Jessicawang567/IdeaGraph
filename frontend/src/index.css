@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+
+/* React Flow dark tweaks */
+.react-flow__background { background-color: #0b0d12; }
+.react-flow__edge-path { stroke: #2a3344; stroke-width: 1.5; }
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:focus .react-flow__edge-path { stroke: #6366f1; }
+.react-flow__handle { background: #475569; border: none; width: 8px; height: 8px; }
+.react-flow__controls { background: #11151c; border: 1px solid #1f2632; border-radius: 6px; overflow: hidden; }
+.react-flow__controls-button { background: #11151c; border-bottom: 1px solid #1f2632; color: #cbd5e1; }
+.react-flow__controls-button:hover { background: #1a2030; }
+.react-flow__attribution { background: transparent !important; color: #475569 !important; }

@@ -1,0 +1,33 @@
+{
+  "url": "http://localhost:5173/",
+  "channel": "chrome",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "nav_error": "",
+  "issues": [
+    {
+      "type": "viewport-overflow",
+      "severity": "warning",
+      "description": "Overflows right edge by 3008px: main.relative \"RootYouWhat are we exploring today?\""
+    },
+    {
+      "type": "viewport-overflow",
+      "severity": "warning",
+      "description": "Overflows right edge by 3008px: div.dot-grid \"RootYouWhat are we exploring today?\""
+    },
+    {
+      "type": "viewport-overflow",
+      "severity": "warning",
+      "description": "Overflows right edge by 3008px: svg"
+    },
+    {
+      "type": "viewport-overflow",
+      "severity": "warning",
+      "description": "Overflows right edge by 3008px: div.relative \"RootYouWhat are we exploring today?\""
+    }
+  ],
+  "issue_count": 4,
+  "ok": false
+}
