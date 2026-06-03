@@ -17,7 +17,7 @@ import { Sidebar } from "@/components/Sidebar";
 import { Toolbar } from "@/components/Toolbar";
 import { EmptyState } from "@/components/EmptyState";
 import { ToastProvider, useToast } from "@/components/Toast";
-import { generateChildren } from "@/lib/api";
+import { generateChildren, saveGraph, openGraph } from "@/lib/api";
 import type { ActionKind, IdeaNodeData, NodeKind } from "@/lib/types";
 import { uid } from "@/lib/utils";
 
@@ -33,6 +33,7 @@ interface RawNode {
   loading?: boolean;
   collapsed?: boolean;
   summary?: string;
+  edited?: boolean;
 }
 
 const SEED_TOPIC = "Designing tools that make people smarter";
@@ -164,7 +165,7 @@ function InnerApp() {
             ...childPosition(node, existingChildCount + i, existingChildCount + children.length),
           }));
           return prev
-            .map((n) => (n.id === nodeId ? { ...n, loading: false } : n))
+            .map((n) => (n.id === nodeId ? { ...n, loading: false, edited: false } : n))
             .concat(additions);
         });
       } catch (e: any) {
@@ -180,7 +181,11 @@ function InnerApp() {
   }, []);
 
   const handleEdit = React.useCallback((id: string, text: string) => {
-    setRaw((prev) => prev.map((n) => (n.id === id ? { ...n, text } : n)));
+    setRaw((prev) =>
+      prev.map((n) =>
+        n.id === id ? { ...n, text, edited: n.kind !== "user" ? true : n.edited } : n
+      )
+    );
   }, []);
 
   const handleDelete = React.useCallback((id: string) => {
@@ -256,6 +261,7 @@ function InnerApp() {
             collapsed: n.collapsed,
             descendantCount: descendantCounts.get(n.id) ?? 0,
             summary: n.summary,
+            edited: n.edited,
             onAction: handleAction,
             onEdit: handleEdit,
             onDelete: handleDelete,
@@ -312,11 +318,32 @@ function InnerApp() {
     setTopic(SEED_TOPIC);
   }, []);
 
+  const handleSave = React.useCallback(async () => {
+    try {
+      await saveGraph(raw);
+    } catch (e: any) {
+      toast.error(e?.message ?? "Save failed");
+    }
+  }, [raw, toast]);
+
+  const handleOpen = React.useCallback(async () => {
+    try {
+      const nodes = (await openGraph()) as RawNode[];
+      if (!Array.isArray(nodes) || nodes.length === 0) {
+        toast.error("No saved graph found");
+        return;
+      }
+      setRaw(nodes.map((n) => ({ ...n, loading: false })));
+    } catch (e: any) {
+      toast.error(e?.message ?? "Open failed");
+    }
+  }, [toast]);
+
   return (
     <div className="flex h-screen w-screen overflow-hidden">
       <Sidebar nodeCount={raw.length} />
       <div className="flex-1 flex flex-col min-w-0">
-        <Toolbar onAddRoot={addRoot} onReset={reset} topic={topic} onTopicChange={setTopic} />
+        <Toolbar onAddRoot={addRoot} onReset={reset} topic={topic} onTopicChange={setTopic} onSave={handleSave} onOpen={handleOpen} />
         <div className="relative flex-1 min-h-0">
           <ReactFlow
             nodes={nodes}

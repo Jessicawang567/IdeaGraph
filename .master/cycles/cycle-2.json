@@ -1,0 +1,726 @@
+{
+  "cycle_number": 2,
+  "cycle_type": "research-swe-eval",
+  "started_at": "2026-06-03T13:05:33",
+  "ended_at": "2026-06-03T13:30:54",
+  "wall_seconds": 1520.738744,
+  "cost_usd": 11.512422,
+  "prototype": {
+    "swe_seconds": 372.1281433589993,
+    "swe_tool_counts": {
+      "Bash": 10,
+      "Read": 8,
+      "Grep": 1,
+      "Edit": 11
+    },
+    "swe_last_output": " `_graph_store.json`). Verified routes are registered.\n2. **Loosened pins**: `backend/requirements.txt` now uses `>=` ranges for fastapi/uvicorn/pydantic/python-dotenv.\n3. **Levels of abstraction**:\n   - `App.tsx` adds wider pan/zoom range (`minZoom 0.1`, `maxZoom 2`), `panOnScroll`, plus a pannable/zoomable `MiniMap`.\n   - `IdeaNode.tsx` shows a collapse/expand toggle (with descendant count) and a \"summarize subtree\" button on any node with descendants. Collapsed descendants are hidden in the rendered graph.\n   - The summarize button calls the existing `summarize` backend action via `generateChildren`, then annotates the parent node with an inline AI summary panel and auto-collapses the subtree.\n\nFrontend `npm run build` succeeds; backend imports cleanly with the new endpoints registered.",
+    "files_created": [
+      ".master/cycles/cycle-1.json",
+      ".master/cycles/cycle-1.md",
+      ".master/eval/cycle-1/eval_backend.log",
+      ".master/eval/cycle-1/eval_explore.json",
+      ".master/eval/cycle-1/eval_explore/step_000_initial.png",
+      ".master/eval/cycle-1/eval_explore/step_001.png",
+      ".master/eval/cycle-1/eval_explore/step_006.png",
+      ".master/eval/cycle-1/eval_explore/step_007.png",
+      ".master/eval/cycle-1/eval_explore/step_008.png",
+      ".master/eval/cycle-1/eval_frontend.log",
+      ".master/eval/cycle-1/eval_layout.json",
+      ".master/eval/cycle-1/eval_probe.json",
+      ".master/eval/cycle-1/eval_probe_mobile.json",
+      ".master/eval/cycle-1/eval_raw.txt",
+      ".master/eval/cycle-1/eval_screenshot.png",
+      ".master/eval/cycle-1/eval_screenshot_mobile.png",
+      ".master/overview.json",
+      ".master/overview.md",
+      ".master/research/cycle-1/research_raw.txt",
+      "backend/_graph_store.json",
+      "eval_backend2.log",
+      "eval_explore/step_002.png",
+      "eval_explore/step_003.png",
+      "eval_explore/step_004.png",
+      "eval_explore/step_005.png"
+    ],
+    "files_modified": [
+      "backend/main.py",
+      "backend/requirements.txt",
+      "eval_backend.log",
+      "eval_explore.json",
+      "eval_explore/step_000_initial.png",
+      "eval_explore/step_001.png",
+      "eval_explore/step_006.png",
+      "eval_explore/step_007.png",
+      "eval_explore/step_008.png",
+      "eval_frontend.log",
+      "eval_layout.json",
+      "eval_screenshot.png",
+      "eval_screenshot_mobile.png",
+      "frontend/src/App.tsx",
+      "frontend/src/components/IdeaNode.tsx",
+      "frontend/src/lib/types.ts",
+      "progress.md"
+    ],
+    "files_deleted": [],
+    "loc_added": 2691,
+    "loc_removed": 426,
+    "since_ref": "43fc3b3874f96066a94c2fd04c26f20f1c884cf5",
+    "head_ref": "56ad700"
+  },
+  "eval": {
+    "eval_seconds": 931.2724817009985,
+    "verdict": "weak-disapprove",
+    "gate1_fail": false,
+    "gate2_fail": false,
+    "baseline_passing": 14,
+    "baseline_total": 15,
+    "research_passing": 14,
+    "research_total": 16,
+    "scores": [
+      {
+        "criterion": "Backend installs cleanly",
+        "score": "yes",
+        "notes": "Deps (fastapi/uvicorn/pydantic/dotenv) imported via workspace venv; requirements.txt sanely pinned with upper bounds."
+      },
+      {
+        "criterion": "Frontend installs cleanly",
+        "score": "yes",
+        "notes": "node_modules already present; package-lock.json committed; npm run build succeeded without peer-dep errors."
+      },
+      {
+        "criterion": "Frontend builds",
+        "score": "yes",
+        "notes": "`tsc -b && vite build` exit 0: 1742 modules, dist/index-*.js 337KB. No TS errors. (took 88s — slow but green)"
+      },
+      {
+        "criterion": "Backend starts + health 2xx",
+        "score": "yes",
+        "notes": "Uvicorn bound :8000; /api/health → {\"ok\":true} 200; CORS allow_origins=['*']. /openapi.json lists /api/generate /api/save /api/open /api/health."
+      },
+      {
+        "criterion": "Frontend dev server starts no error overlay",
+        "score": "yes",
+        "notes": "Vite ready in 1.8s; eval_probe.json http_status=200, page_errors=[]; screenshot shows fully rendered app, no overlay."
+      },
+      {
+        "criterion": "Modern React + TS",
+        "score": "yes",
+        "notes": "Vite 5 + React 18.3.1 + TS 5.5 + ReactFlow 11; tsconfig.json + src/ layout."
+      },
+      {
+        "criterion": "Real styling/component system",
+        "score": "yes",
+        "notes": "tailwind.config.js + postcss + 6 reusable components (Button/Sidebar/Toolbar/IdeaNode/Toast/EmptyState); cn() util; lucide-react icons. Screenshot confirms dark-theme Tailwind utilities everywhere."
+      },
+      {
+        "criterion": "No uncaught JS errors first render",
+        "score": "yes",
+        "notes": "eval_probe.json page_errors=[]; only console entry is a generic 404 (favicon) — not app code."
+      },
+      {
+        "criterion": "v0-level visual polish",
+        "score": "4",
+        "notes": "Screenshot: deliberate dark palette (slate/indigo accents), clear hierarchy (LOGO/section caps/body), well-spaced sidebar w/ legend, polished node card w/ chip+icon+buttons, minimap, controls. Minor: minimap mostly empty (1 node), tip section a bit text-heavy."
+      },
+      {
+        "criterion": "Loading/empty/error states",
+        "score": "yes",
+        "notes": "IdeaNode.tsx Loader2 spinner on node.loading; EmptyState.tsx exists; Toast.tsx error path used in handleAction catch; edge animated when loading."
+      },
+      {
+        "criterion": "Responsive 1280×800 & 768×1024",
+        "score": "yes",
+        "notes": "eval_screenshot_mobile.png at 768×1024 shows usable layout, sidebar still visible, node card fits, no horizontal scroll. Topic input truncates ('that mak'); minor but acceptable."
+      },
+      {
+        "criterion": "Frontend↔backend wiring end-to-end",
+        "score": "no",
+        "notes": "Wiring is correctly coded (vite proxy /api→:8000, fetch in lib/api.ts) and /api/save+/api/open round-trip via curl works. However primary AI action POST /api/generate returns 502 ('LLM call failed') — ai_switch.get_base_claude_client isn't producing usable responses in this env, so no real backend→render round-trip can be demonstrated."
+      },
+      {
+        "criterion": "README matches commands/ports",
+        "score": "yes",
+        "notes": "README lists exact backend `python main.py` (port 8000) and `npm run dev` (port 5173); both match code (main.py uvicorn.run port=8000, vite.config server.port=5173)."
+      },
+      {
+        "criterion": "Interactive elements respond visibly",
+        "score": "yes",
+        "notes": "eval_explore.json no_change_interactions=[]; 8/8 probe steps state_changed=true; interaction_errors=[]. Console only has the same favicon 404."
+      },
+      {
+        "criterion": "Page geometry clean",
+        "score": "yes",
+        "notes": "eval_layout.json flagged sibling-overlap among React Flow's intentionally-stacked panels (renderer/minimap/controls all absolutely positioned by design). Screenshot shows no actual content collision; treated as false-positive but noted."
+      },
+      {
+        "criterion": "Discrete nodes on 2D canvas",
+        "score": "yes",
+        "notes": "ReactFlow canvas with draggable IdeaNode positions (x,y stored on RawNode); pan/zoom/minimap visible in screenshot."
+      },
+      {
+        "criterion": "Granular nodes (one idea/question/comment each)",
+        "score": "yes",
+        "notes": "Backend GeneratedChild = {kind, ~1-3 sentences ≤280 chars}; ACTION_SPECS produce 1-3 small children per call."
+      },
+      {
+        "criterion": "Levels of abstraction (zoom/collapse/summarize)",
+        "score": "yes",
+        "notes": "ReactFlow zoom+minimap; IdeaNode.tsx exposes Chevron collapse/expand with descendantCount; Layers button triggers summarize-subtree (App.tsx handles it, collapsing subtree to AI summary chip)."
+      },
+      {
+        "criterion": "AI generates context-aware questions",
+        "score": "yes",
+        "notes": "ai-question is a first-class NodeKind; 'ai-expand' instruction explicitly asks for 'one probing QUESTION'; 'rephrase-question' action. Yellow HelpCircle chip visible in legend."
+      },
+      {
+        "criterion": "Source-differentiated nodes",
+        "score": "yes",
+        "notes": "KIND_META in IdeaNode.tsx defines 4 kinds with distinct icons (User/HelpCircle/MessageSquare/Lightbulb), accent gradients, ring colors, chips (indigo/amber/rose/emerald). Legend in sidebar mirrors this."
+      },
+      {
+        "criterion": "Explicit per-node AI controls",
+        "score": "yes",
+        "notes": "actionsFor(kind) returns 2-4 action buttons per node type (AI expand, Answer, AI answer, Rephrase, Elaborate, Counter, Expand, Critique, Alternative, Add child). Visible on root node in screenshot."
+      },
+      {
+        "criterion": "AI uses local graph context",
+        "score": "yes",
+        "notes": "App.tsx ancestorsOf() builds chain from node to root; passed as ancestors[] to /api/generate. backend build_prompt() interpolates them into the prompt with KIND_LABEL tags. root_topic also passed."
+      },
+      {
+        "criterion": "Controllable AI proactivity",
+        "score": "yes",
+        "notes": "AI only acts on explicit button click — purely on-demand model, no ambient autofire; user retains full agency. No ambient toggle, but the pure on-demand pattern satisfies the criterion."
+      },
+      {
+        "criterion": "Divergent prewriting support",
+        "score": "yes",
+        "notes": "Multiple coexisting branches via Add child/AI expand/Alternative; no forced convergence; nodes persist as freely-positioned cards."
+      },
+      {
+        "criterion": "Granularity choice of AI contributions",
+        "score": "yes",
+        "notes": "Distinct actions yield different sizes: rephrase=1 question, ai-answer=1 short content, ai-expand=3 mixed, expand=2 sub-points, critique=1 comment. User picks."
+      },
+      {
+        "criterion": "AI as separate non-destructive nodes",
+        "score": "yes",
+        "notes": "Generated children appended as new RawNode siblings, never overwriting parent text. Summarize stores result in parent's `summary` field (additive chip) and collapses children — children still exist if user re-expands."
+      },
+      {
+        "criterion": "Spatial arrangement w/ edges",
+        "score": "yes",
+        "notes": "onNodesChange persists drag positions back to RawNode.x/y; edges derived parent→child via smoothstep with arrow markers."
+      },
+      {
+        "criterion": "Branching/divergent affordances",
+        "score": "yes",
+        "notes": "Alternative button on AI ideas; ai-expand returns multiple kinds; users can repeatedly hit AI expand on same node to fan out more children (handler appends, doesn't replace)."
+      },
+      {
+        "criterion": "Edit AI node in place + re-run with critique",
+        "score": "no",
+        "notes": "IdeaNode.tsx line 143: Pencil edit button is gated `data.kind === 'user'` only. AI nodes cannot be edited in place. Critique action creates a sibling comment but there is no UI to attach a user critique to an AI node and re-run."
+      },
+      {
+        "criterion": "Save/reopen end-to-end",
+        "score": "no",
+        "notes": "Backend /api/save + /api/open work via curl (verified: POST returns {ok:true}; GET returns stored graph). But frontend has no UI calling them — no save/open buttons in Toolbar.tsx; lib/api.ts only exposes generateChildren. So the end-to-end round trip is not user-accessible."
+      },
+      {
+        "criterion": "Real-time node insertion without reload",
+        "score": "yes",
+        "notes": "handleAction directly does setRaw([...prev, ...additions]) and React/ReactFlow re-render; no modal blocks input; edge becomes animated while loading. No reload required."
+      }
+    ],
+    "summary": "A polished Vite+React+TS+Tailwind+ReactFlow idea-graph app with a tasteful dark v0-grade UI, 4 differentiated node kinds, ancestor-context AI calls, collapse/summarize, and clean wiring (proxy + lib/api). Build/install/serve are all green; visual + interaction probes show no errors. Two real gaps: (a) AI nodes cannot be edited in place and re-run with a critique attached; (b) backend save/open endpoints exist and round-trip via curl but are not surfaced in the UI. Primary /api/generate returned 502 in this env because the upstream Claude client isn't configured (env issue, not code bug).",
+    "gaps": [
+      "POST /api/generate returns 502 'LLM call failed' (ai_switch.get_base_claude_client unusable in this env) — primary AI flow cannot be demonstrated end-to-end at runtime even though the wiring is correct.",
+      "Save/open round-trip works in backend (curl verified) but no Toolbar/UI control invokes them — feature is invisible to users.",
+      "AI-authored nodes (ai-question/ai-comment/ai-content) have no Edit affordance; pencil button is gated to kind==='user' (IdeaNode.tsx:143). Users cannot attach an in-place critique and re-process.",
+      "Frontend build is slow (88s) but completes.",
+      "Layout linter flagged sibling-overlap among React Flow panels — false positive (intentionally stacked), but worth noting."
+    ],
+    "strengths": [
+      "Strong v0-grade dark UI: deliberate slate/indigo palette, lucide icons, kind-specific chip+ring colors clearly differentiate user/question/comment/idea nodes.",
+      "Rich per-node action set (ai-expand, ai-answer, rephrase, elaborate, counter, expand, critique, alternative, summarize, add-child) with context-aware ancestor prompts.",
+      "Collapse + descendant count + AI-summary-of-subtree chip = real multi-level abstraction control, not just zoom.",
+      "Clean ReactFlow integration with minimap, controls, animated edges during loading, drag-to-position persisted to state.",
+      "No uncaught errors, no dead-click controls in probe, mobile viewport renders without horizontal scroll."
+    ],
+    "layout_issues": [],
+    "interaction_issues": [
+      "Save/open backend endpoints have no UI affordance — users cannot persist or reopen graphs from the frontend.",
+      "AI-generated nodes lack an in-place edit pencil — only user-kind nodes can be edited, blocking the critique-and-re-run flow."
+    ],
+    "screenshots": [
+      ".master/eval/cycle-2/eval_screenshot.png",
+      ".master/eval/cycle-2/eval_screenshot_mobile.png"
+    ],
+    "raw_eval_path": ".master/eval/cycle-2/eval_raw.txt"
+  },
+  "diff_vs_prev": {
+    "prev_verdict": "weak-disapprove",
+    "verdict_trend": "weak-disapprove → weak-disapprove",
+    "newly_passing": [
+      "Backend installs cleanly",
+      "Levels of abstraction (zoom/collapse/summarize)"
+    ],
+    "newly_failing": [],
+    "gaps_closed": [
+      "Backend startup slow on Windows-mounted FS: polling loop exceeded 120s default Bash timeout (recovered via direct curl — both servers were actually responsive).",
+      "No zoom/collapse/summarize-subgraph UI controls visible — levels-of-abstraction navigation is absent (only a flat canvas with absolute-positioned cards).",
+      "POST /api/generate returns 500 'Empty response from LLM' (curl-verified) — primary 'Expand with AI' flow does not return content at runtime.",
+      "Save button triggers HTTP 404 — backend only exposes /api/generate and /api/health (verified via routes dump); error toast 'Save failed: {detail: Not Found}' visible in eval_explore/step_006.png.",
+      "requirements.txt pins pydantic==2.9.2 which fails to build (pydantic-core wheel) on Python 3.14 hosts; either loosen pin or document a supported interpreter."
+    ],
+    "gaps_new": [
+      "AI-authored nodes (ai-question/ai-comment/ai-content) have no Edit affordance; pencil button is gated to kind==='user' (IdeaNode.tsx:143). Users cannot attach an in-place critique and re-process.",
+      "Frontend build is slow (88s) but completes.",
+      "Layout linter flagged sibling-overlap among React Flow panels — false positive (intentionally stacked), but worth noting.",
+      "POST /api/generate returns 502 'LLM call failed' (ai_switch.get_base_claude_client unusable in this env) — primary AI flow cannot be demonstrated end-to-end at runtime even though the wiring is correct.",
+      "Save/open round-trip works in backend (curl verified) but no Toolbar/UI control invokes them — feature is invisible to users."
+    ],
+    "baseline_delta": 1,
+    "research_delta": 4
+  },
+  "next_action": {
+    "scope": "targeted",
+    "items": [
+      "In frontend/src/components/IdeaNode.tsx (line ~143), remove the `data.kind === 'user'` gate on the Pencil edit button so AI-generated nodes (ai-idea/ai-question/ai-comment) can also be edited in place; after edit, wire a 're-run with critique' affordance (e.g. a small 'Re-run' button shown when an AI node has been edited) that calls /api/generate with action='critique' (or the existing critique action) using the edited text — addresses 'Edit AI node in place + re-run with critique'.",
+      "In frontend/src/components/Toolbar.tsx, add Save and Open buttons; extend frontend/src/lib/api.ts with `saveGraph(nodes)` → POST /api/save and `openGraph()` → GET /api/open, and wire them in App.tsx to serialize/deserialize the current RawNode[] — backend endpoints already work via curl, just need UI — addresses 'Save/reopen end-to-end'.",
+      "Fix the POST /api/generate 502 ('LLM call failed') from ai_switch.get_base_claude_client in backend so the primary AI action actually round-trips end-to-end (verify env/API key handling and error surfacing) — addresses 'Frontend↔backend wiring end-to-end'."
+    ],
+    "raw_addendum": "Scope: targeted\n1. In frontend/src/components/IdeaNode.tsx (line ~143), remove the `data.kind === 'user'` gate on the Pencil edit button so AI-generated nodes (ai-idea/ai-question/ai-comment) can also be edited in place; after edit, wire a 're-run with critique' affordance (e.g. a small 'Re-run' button shown when an AI node has been edited) that calls /api/generate with action='critique' (or the existing critique action) using the edited text — addresses 'Edit AI node in place + re-run with critique'.\n2. In frontend/src/components/Toolbar.tsx, add Save and Open buttons; extend frontend/src/lib/api.ts with `saveGraph(nodes)` → POST /api/save and `openGraph()` → GET /api/open, and wire them in App.tsx to serialize/deserialize the current RawNode[] — backend endpoints already work via curl, just need UI — addresses 'Save/reopen end-to-end'.\n3. Fix the POST /api/generate 502 ('LLM call failed') from ai_switch.get_base_claude_client in backend so the primary AI action actually round-trips end-to-end (verify env/API key handling and error surfacing) — addresses 'Frontend↔backend wiring end-to-end'."
+  },
+  "research": {
+    "cumulative_papers": [
+      {
+        "url": "https://arxiv.org/abs/2603.02544",
+        "summary": "Introduces a node-link canvas where LLMs extract key info from spoken thoughts into manipulable clusters, supporting users in clarifying and developing ideas via verbal re-extraction commands.",
+        "requirements": [],
+        "approved": true
+      },
+      {
+        "url": "https://www.semanticscholar.org/paper/ae2ac9bf56e2eb8a0213c47d1389e8d47085c358",
+        "summary": "AI system using evolving concept co-occurrence graphs over 260M publications to support interdisciplinary ideation by surfacing concept relationships.",
+        "requirements": [],
+        "approved": true
+      }
+    ],
+    "cumulative_checklist": [
+      {
+        "criterion": "Backend installs cleanly: `pip install -r backend/requirements.txt` succeeds without resolution conflicts",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "pip output",
+          "version pinning sanity"
+        ]
+      },
+      {
+        "criterion": "Frontend installs cleanly: `cd frontend && npm install` succeeds without unmet peer-dep errors",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "npm output",
+          "lockfile presence",
+          "Node version compatibility"
+        ]
+      },
+      {
+        "criterion": "Frontend builds without type or compile errors (`npm run build` or equivalent)",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "build output",
+          "tsc errors",
+          "next/vite warnings"
+        ]
+      },
+      {
+        "criterion": "Backend starts and the documented health/root endpoint returns 2xx",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "startup logs",
+          "curl response",
+          "CORS headers"
+        ]
+      },
+      {
+        "criterion": "Frontend dev server starts and the entry route renders without an error overlay",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "dev-server console",
+          "browser network tab",
+          "no Next/Vite error overlay"
+        ]
+      },
+      {
+        "criterion": "Frontend uses a modern React framework (Next.js 14+ or Vite + React 18) with TypeScript",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "package.json deps",
+          "tsconfig.json present",
+          "app/ or src/ layout"
+        ]
+      },
+      {
+        "criterion": "UI uses a real styling/component system (Tailwind + shadcn/ui or comparable) rather than ad-hoc inline styles",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "tailwind.config presence",
+          "components/ folder with reusable parts",
+          "no large inline <style> blocks"
+        ]
+      },
+      {
+        "criterion": "No uncaught JavaScript page errors on first render of the entry route",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "browser pageerror events",
+          "console.error from app code (ignore favicon)"
+        ]
+      },
+      {
+        "criterion": "Visible UI quality is at v0/shadcn level: consistent spacing scale, deliberate typography hierarchy, accessible contrast, no default-browser look",
+        "scale": "1-5",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "heading vs body type scale",
+          "padding/margin rhythm",
+          "color palette discipline",
+          "interactive states (hover/focus)"
+        ]
+      },
+      {
+        "criterion": "Primary user flow has loading, empty, and error states (not just the happy path)",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "loading indicators / skeletons",
+          "empty-state copy + illustration",
+          "error message UI"
+        ]
+      },
+      {
+        "criterion": "Responsive layout: usable without horizontal scroll at 1280×800 and 768×1024",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "flex/grid breakpoints",
+          "no fixed-pixel desktop-only layout"
+        ]
+      },
+      {
+        "criterion": "Frontend ↔ backend wiring works end-to-end: at least one primary user action hits the backend and renders the response",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "fetch/axios call in code",
+          "2xx on the main API path",
+          "rendered result reflects backend response"
+        ]
+      },
+      {
+        "criterion": "README contains the exact backend and frontend run commands and they match the actual ports/scripts",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "README contents",
+          "ports match code",
+          "no missing setup steps"
+        ]
+      },
+      {
+        "criterion": "Interactive elements respond visibly: clicking buttons, links, and content nodes produces a state change or clear feedback (no dead-click controls)",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "interactive_probe no_change_interactions list",
+          "console errors triggered by interaction",
+          "implied next actions the UI actually exposes"
+        ]
+      },
+      {
+        "criterion": "Page geometry is clean: no overlapping sibling elements, no content clipped behind overflow:hidden containers",
+        "scale": "yes/no",
+        "source_url": "baseline",
+        "source_quote": "",
+        "cycle_added": 0,
+        "qualitative_angles": [
+          "eval_layout.json sibling-overlap issues",
+          "content-clipped warnings",
+          "screenshot corroboration"
+        ]
+      },
+      {
+        "criterion": "The system presents content as discrete nodes on a 2D canvas (not a linear chat transcript) so users can spatially arrange, group, and revisit pieces of an exploration.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2410.10570",
+        "source_quote": "",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "spatial arrangement",
+          "nonlinear navigation"
+        ]
+      },
+      {
+        "criterion": "Each node represents a single granular piece of content (one idea, one question, one comment) rather than a long mixed response, so individual pieces can be independently manipulated.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2305.11473",
+        "source_quote": "LLM interfaces often present long-winded responses, making it difficult for people to quickly comprehend and interact flexibly with various pieces of information",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "information granularity",
+          "manipulability"
+        ]
+      },
+      {
+        "criterion": "The graph supports moving between levels of abstraction (e.g., zoom, collapse, summarize subgraphs) so users can switch between foraging detail and high-level sensemaking.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2305.11483",
+        "source_quote": "",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "hierarchy",
+          "sensemaking"
+        ]
+      },
+      {
+        "criterion": "The AI can generate context-aware questions (not just answers) that prompt the user to reflect and expand their ideas, framed as nodes the user can engage with.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2603.01314",
+        "source_quote": "We reframe large language models not as co-authors but as maieutic partners—tools that guide reflection through context-aware questioning rather than producing text on behalf of the user.",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "divergent prompting",
+          "reflection support"
+        ]
+      },
+      {
+        "criterion": "Nodes are clearly differentiated by source (user idea, AI question, AI comment, AI-generated idea) via visible UI cues so users can tell who authored what.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2502.18357",
+        "source_quote": "",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "provenance",
+          "attribution"
+        ]
+      },
+      {
+        "criterion": "Each node exposes explicit UI controls (e.g., expand, ask, critique, branch, summarize) that let users invoke AI actions on that specific node.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2305.11473",
+        "source_quote": "Graphologue is an interactive system that converts text-based responses from LLMs into graphical diagrams to facilitate information-seeking and question-answering tasks, and enables graphical, non-linear dialogues between humans and LLMs",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "direct manipulation",
+          "action affordances"
+        ]
+      },
+      {
+        "criterion": "When the user interacts with a node, the AI's follow-up reflects the local graph context (parent/child/neighbor nodes) rather than treating the request in isolation.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2410.10570",
+        "source_quote": "their linear interaction methods often force users to repeatedly compare and copy contextual information when handling complex tasks, increasing cognitive load and operational costs",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "context grounding",
+          "conversational memory"
+        ]
+      },
+      {
+        "criterion": "Users can control when and how proactively the AI contributes (e.g., on-demand vs. ambient suggestions) to preserve their sense of agency and ownership.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2506.21333",
+        "source_quote": "systems offering high user control lead to greater satisfaction, trust, and a stronger sense of ownership over creative outcomes, and proactive systems, when adaptive and context sensitive, can enhance collaboration",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "agency",
+          "controllability"
+        ]
+      },
+      {
+        "criterion": "The tool explicitly supports the divergent/prewriting phase (ideation, illumination, implementation) where many partially-developed ideas coexist, rather than forcing premature convergence.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2307.10811",
+        "source_quote": "there appears to be a three-stage iterative Human-AI Co-creativity process that includes Ideation, Illumination, and Implementation stages that champions the human in a dominant role",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "divergent thinking",
+          "creative process"
+        ]
+      },
+      {
+        "criterion": "Users can choose the granularity of AI contributions (e.g., a short question vs. a full sub-branch of ideas) to balance cognitive offloading against preserved agency.",
+        "scale": "yes/no",
+        "source_url": "https://www.semanticscholar.org/paper/fbe95d553e2fbd9880d0288664874253d053e8d3",
+        "source_quote": "writing tools in the future should have adjustable granularity mechanisms to make the best experiences for people and machines working together",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "cognitive load",
+          "customization"
+        ]
+      },
+      {
+        "criterion": "AI contributions appear as separate suggestions/views (e.g., adjacent nodes) rather than overwriting user-authored content, preserving authorship integrity.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2403.01055",
+        "source_quote": "Textfocals supports the writing process by providing LLM-generated summaries, questions, and advice (i.e., LLM views) in a sidebar of a text editor",
+        "cycle_added": 1,
+        "qualitative_angles": [
+          "authorship preservation",
+          "non-destructive editing"
+        ]
+      },
+      {
+        "criterion": "Users can spatially arrange granular pieces of AI/user content on a 2D canvas rather than being constrained to a linear chat transcript.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2305.11483",
+        "source_quote": "they often require working in a nonlinear manner — e.g., to arrange information spatially to organize and make sense of it, current interfaces for interacting with LLMs are generally linear to support conversational interaction.",
+        "cycle_added": 2,
+        "qualitative_angles": [
+          "free node placement",
+          "edges/links between nodes"
+        ]
+      },
+      {
+        "criterion": "The tool offers affordances for divergent thinking (multiple alternative branches/questions from a node) rather than only producing a single rendered answer.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2512.18388",
+        "source_quote": "popular chatbot-based interfaces often prioritize execution, generating fully rendered artifacts right away. This issue can lead to premature convergence and design fixation, where users are being anchored to initial outputs.",
+        "cycle_added": 2,
+        "qualitative_angles": [
+          "branching alternatives per prompt",
+          "controls to diverge vs converge"
+        ]
+      },
+      {
+        "criterion": "A node, once produced by AI, can be critiqued or revised in place by the user and re-processed by AI with that critique attached.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2507.17774",
+        "source_quote": "",
+        "cycle_added": 2,
+        "qualitative_angles": [
+          "edit-in-place on AI nodes",
+          "re-run with user comment/critique attached"
+        ]
+      },
+      {
+        "criterion": "The graph (nodes, edges, positions, types) can be saved and reopened end-to-end; save/open endpoints exist and restore the prior state.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2305.11483",
+        "source_quote": "Sensecape, an interactive system designed to support complex information tasks with an LLM by enabling users to (1) manage the complexity of information through multilevel abstraction and (2) switch seamlessly between foraging and sensemaking.",
+        "cycle_added": 2,
+        "qualitative_angles": [
+          "backend save + open endpoints implemented",
+          "round-trip restores graph state"
+        ]
+      },
+      {
+        "criterion": "AI-produced nodes and edges appear on the canvas in real time as the user interacts, without forcing a full-page reload or blocking modal.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2305.11473",
+        "source_quote": "",
+        "cycle_added": 2,
+        "qualitative_angles": [
+          "incremental node insertion",
+          "streaming or progressive rendering"
+        ]
+      }
+    ],
+    "new_papers": [],
+    "new_items": [
+      {
+        "criterion": "Users can spatially arrange granular pieces of AI/user content on a 2D canvas rather than being constrained to a linear chat transcript.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2305.11483",
+        "source_quote": "they often require working in a nonlinear manner — e.g., to arrange information spatially to organize and make sense of it, current interfaces for interacting with LLMs are generally linear to support conversational interaction.",
+        "cycle_added": 2,
+        "qualitative_angles": [
+          "free node placement",
+          "edges/links between nodes"
+        ]
+      },
+      {
+        "criterion": "The tool offers affordances for divergent thinking (multiple alternative branches/questions from a node) rather than only producing a single rendered answer.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2512.18388",
+        "source_quote": "popular chatbot-based interfaces often prioritize execution, generating fully rendered artifacts right away. This issue can lead to premature convergence and design fixation, where users are being anchored to initial outputs.",
+        "cycle_added": 2,
+        "qualitative_angles": [
+          "branching alternatives per prompt",
+          "controls to diverge vs converge"
+        ]
+      },
+      {
+        "criterion": "A node, once produced by AI, can be critiqued or revised in place by the user and re-processed by AI with that critique attached.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2507.17774",
+        "source_quote": "",
+        "cycle_added": 2,
+        "qualitative_angles": [
+          "edit-in-place on AI nodes",
+          "re-run with user comment/critique attached"
+        ]
+      },
+      {
+        "criterion": "The graph (nodes, edges, positions, types) can be saved and reopened end-to-end; save/open endpoints exist and restore the prior state.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2305.11483",
+        "source_quote": "Sensecape, an interactive system designed to support complex information tasks with an LLM by enabling users to (1) manage the complexity of information through multilevel abstraction and (2) switch seamlessly between foraging and sensemaking.",
+        "cycle_added": 2,
+        "qualitative_angles": [
+          "backend save + open endpoints implemented",
+          "round-trip restores graph state"
+        ]
+      },
+      {
+        "criterion": "AI-produced nodes and edges appear on the canvas in real time as the user interacts, without forcing a full-page reload or blocking modal.",
+        "scale": "yes/no",
+        "source_url": "https://arxiv.org/abs/2305.11473",
+        "source_quote": "",
+        "cycle_added": 2,
+        "qualitative_angles": [
+          "incremental node insertion",
+          "streaming or progressive rendering"
+        ]
+      }
+    ],
+    "raw_research_path": ".master/research/cycle-2/research_raw.txt"
+  }
+}

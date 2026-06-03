@@ -1,0 +1,38 @@
+{
+  "url": "http://localhost:5173/",
+  "channel": "chrome",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "nav_error": "",
+  "issues": [
+    {
+      "type": "sibling-overlap",
+      "severity": "error",
+      "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+    },
+    {
+      "type": "sibling-overlap",
+      "severity": "error",
+      "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+    },
+    {
+      "type": "sibling-overlap",
+      "severity": "error",
+      "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+    },
+    {
+      "type": "sibling-overlap",
+      "severity": "error",
+      "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+    },
+    {
+      "type": "tiny-interactive",
+      "severity": "warning",
+      "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+    }
+  ],
+  "issue_count": 5,
+  "ok": false
+}

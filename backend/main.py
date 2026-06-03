@@ -176,11 +176,23 @@ async def _collect_text(prompt: str) -> str:
     chunks: list[str] = []
     async for event in client.query(prompt, max_turns=1):
         # Best-effort extraction across possible event shapes.
+        # ai_switch yields dataclass events like AssistantTextDelta(content=...),
+        # plus UsageUpdate / TurnComplete which should be ignored.
+        ev_type = getattr(event, "type", None) or (
+            event.get("type") if isinstance(event, dict) else None
+        )
+        # Only collect text-bearing events; skip usage/turn-complete/etc.
+        if ev_type and ev_type not in (
+            "assistant_text_delta",
+            "assistant_message",
+            "text",
+            "content_block_delta",
+            "message",
+        ):
+            continue
+
         if isinstance(event, dict):
-            if "text" in event and isinstance(event["text"], str):
-                chunks.append(event["text"])
-                continue
-            for key in ("delta", "content", "message"):
+            for key in ("content", "text", "delta", "message"):
                 v = event.get(key)
                 if isinstance(v, str):
                     chunks.append(v)
@@ -191,9 +203,11 @@ async def _collect_text(prompt: str) -> str:
                         if isinstance(item, dict) and isinstance(item.get("text"), str):
                             chunks.append(item["text"])
         else:
-            text_attr = getattr(event, "text", None)
-            if isinstance(text_attr, str):
-                chunks.append(text_attr)
+            for attr in ("content", "text", "delta"):
+                v = getattr(event, attr, None)
+                if isinstance(v, str):
+                    chunks.append(v)
+                    break
     return "".join(chunks).strip()
 
 

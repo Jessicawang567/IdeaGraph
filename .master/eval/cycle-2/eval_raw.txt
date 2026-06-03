@@ -1,0 +1,64 @@
+Both up. Now visual probe.Chrome worked. Read the report and screenshot.```json
+{
+  "verdict": "weak-disapprove",
+  "gate1_fail": false,
+  "gate2_fail": false,
+  "baseline_passing": 14,
+  "baseline_total": 15,
+  "research_passing": 14,
+  "research_total": 16,
+  "scores": [
+    {"criterion": "Backend installs cleanly", "score": "yes", "notes": "Deps (fastapi/uvicorn/pydantic/dotenv) imported via workspace venv; requirements.txt sanely pinned with upper bounds."},
+    {"criterion": "Frontend installs cleanly", "score": "yes", "notes": "node_modules already present; package-lock.json committed; npm run build succeeded without peer-dep errors."},
+    {"criterion": "Frontend builds", "score": "yes", "notes": "`tsc -b && vite build` exit 0: 1742 modules, dist/index-*.js 337KB. No TS errors. (took 88s — slow but green)"},
+    {"criterion": "Backend starts + health 2xx", "score": "yes", "notes": "Uvicorn bound :8000; /api/health → {\"ok\":true} 200; CORS allow_origins=['*']. /openapi.json lists /api/generate /api/save /api/open /api/health."},
+    {"criterion": "Frontend dev server starts no error overlay", "score": "yes", "notes": "Vite ready in 1.8s; eval_probe.json http_status=200, page_errors=[]; screenshot shows fully rendered app, no overlay."},
+    {"criterion": "Modern React + TS", "score": "yes", "notes": "Vite 5 + React 18.3.1 + TS 5.5 + ReactFlow 11; tsconfig.json + src/ layout."},
+    {"criterion": "Real styling/component system", "score": "yes", "notes": "tailwind.config.js + postcss + 6 reusable components (Button/Sidebar/Toolbar/IdeaNode/Toast/EmptyState); cn() util; lucide-react icons. Screenshot confirms dark-theme Tailwind utilities everywhere."},
+    {"criterion": "No uncaught JS errors first render", "score": "yes", "notes": "eval_probe.json page_errors=[]; only console entry is a generic 404 (favicon) — not app code."},
+    {"criterion": "v0-level visual polish", "score": "4", "notes": "Screenshot: deliberate dark palette (slate/indigo accents), clear hierarchy (LOGO/section caps/body), well-spaced sidebar w/ legend, polished node card w/ chip+icon+buttons, minimap, controls. Minor: minimap mostly empty (1 node), tip section a bit text-heavy."},
+    {"criterion": "Loading/empty/error states", "score": "yes", "notes": "IdeaNode.tsx Loader2 spinner on node.loading; EmptyState.tsx exists; Toast.tsx error path used in handleAction catch; edge animated when loading."},
+    {"criterion": "Responsive 1280×800 & 768×1024", "score": "yes", "notes": "eval_screenshot_mobile.png at 768×1024 shows usable layout, sidebar still visible, node card fits, no horizontal scroll. Topic input truncates ('that mak'); minor but acceptable."},
+    {"criterion": "Frontend↔backend wiring end-to-end", "score": "no", "notes": "Wiring is correctly coded (vite proxy /api→:8000, fetch in lib/api.ts) and /api/save+/api/open round-trip via curl works. However primary AI action POST /api/generate returns 502 ('LLM call failed') — ai_switch.get_base_claude_client isn't producing usable responses in this env, so no real backend→render round-trip can be demonstrated."},
+    {"criterion": "README matches commands/ports", "score": "yes", "notes": "README lists exact backend `python main.py` (port 8000) and `npm run dev` (port 5173); both match code (main.py uvicorn.run port=8000, vite.config server.port=5173)."},
+    {"criterion": "Interactive elements respond visibly", "score": "yes", "notes": "eval_explore.json no_change_interactions=[]; 8/8 probe steps state_changed=true; interaction_errors=[]. Console only has the same favicon 404."},
+    {"criterion": "Page geometry clean", "score": "yes", "notes": "eval_layout.json flagged sibling-overlap among React Flow's intentionally-stacked panels (renderer/minimap/controls all absolutely positioned by design). Screenshot shows no actual content collision; treated as false-positive but noted."},
+    {"criterion": "Discrete nodes on 2D canvas", "score": "yes", "notes": "ReactFlow canvas with draggable IdeaNode positions (x,y stored on RawNode); pan/zoom/minimap visible in screenshot."},
+    {"criterion": "Granular nodes (one idea/question/comment each)", "score": "yes", "notes": "Backend GeneratedChild = {kind, ~1-3 sentences ≤280 chars}; ACTION_SPECS produce 1-3 small children per call."},
+    {"criterion": "Levels of abstraction (zoom/collapse/summarize)", "score": "yes", "notes": "ReactFlow zoom+minimap; IdeaNode.tsx exposes Chevron collapse/expand with descendantCount; Layers button triggers summarize-subtree (App.tsx handles it, collapsing subtree to AI summary chip)."},
+    {"criterion": "AI generates context-aware questions", "score": "yes", "notes": "ai-question is a first-class NodeKind; 'ai-expand' instruction explicitly asks for 'one probing QUESTION'; 'rephrase-question' action. Yellow HelpCircle chip visible in legend."},
+    {"criterion": "Source-differentiated nodes", "score": "yes", "notes": "KIND_META in IdeaNode.tsx defines 4 kinds with distinct icons (User/HelpCircle/MessageSquare/Lightbulb), accent gradients, ring colors, chips (indigo/amber/rose/emerald). Legend in sidebar mirrors this."},
+    {"criterion": "Explicit per-node AI controls", "score": "yes", "notes": "actionsFor(kind) returns 2-4 action buttons per node type (AI expand, Answer, AI answer, Rephrase, Elaborate, Counter, Expand, Critique, Alternative, Add child). Visible on root node in screenshot."},
+    {"criterion": "AI uses local graph context", "score": "yes", "notes": "App.tsx ancestorsOf() builds chain from node to root; passed as ancestors[] to /api/generate. backend build_prompt() interpolates them into the prompt with KIND_LABEL tags. root_topic also passed."},
+    {"criterion": "Controllable AI proactivity", "score": "yes", "notes": "AI only acts on explicit button click — purely on-demand model, no ambient autofire; user retains full agency. No ambient toggle, but the pure on-demand pattern satisfies the criterion."},
+    {"criterion": "Divergent prewriting support", "score": "yes", "notes": "Multiple coexisting branches via Add child/AI expand/Alternative; no forced convergence; nodes persist as freely-positioned cards."},
+    {"criterion": "Granularity choice of AI contributions", "score": "yes", "notes": "Distinct actions yield different sizes: rephrase=1 question, ai-answer=1 short content, ai-expand=3 mixed, expand=2 sub-points, critique=1 comment. User picks."},
+    {"criterion": "AI as separate non-destructive nodes", "score": "yes", "notes": "Generated children appended as new RawNode siblings, never overwriting parent text. Summarize stores result in parent's `summary` field (additive chip) and collapses children — children still exist if user re-expands."},
+    {"criterion": "Spatial arrangement w/ edges", "score": "yes", "notes": "onNodesChange persists drag positions back to RawNode.x/y; edges derived parent→child via smoothstep with arrow markers."},
+    {"criterion": "Branching/divergent affordances", "score": "yes", "notes": "Alternative button on AI ideas; ai-expand returns multiple kinds; users can repeatedly hit AI expand on same node to fan out more children (handler appends, doesn't replace)."},
+    {"criterion": "Edit AI node in place + re-run with critique", "score": "no", "notes": "IdeaNode.tsx line 143: Pencil edit button is gated `data.kind === 'user'` only. AI nodes cannot be edited in place. Critique action creates a sibling comment but there is no UI to attach a user critique to an AI node and re-run."},
+    {"criterion": "Save/reopen end-to-end", "score": "no", "notes": "Backend /api/save + /api/open work via curl (verified: POST returns {ok:true}; GET returns stored graph). But frontend has no UI calling them — no save/open buttons in Toolbar.tsx; lib/api.ts only exposes generateChildren. So the end-to-end round trip is not user-accessible."},
+    {"criterion": "Real-time node insertion without reload", "score": "yes", "notes": "handleAction directly does setRaw([...prev, ...additions]) and React/ReactFlow re-render; no modal blocks input; edge becomes animated while loading. No reload required."}
+  ],
+  "summary": "A polished Vite+React+TS+Tailwind+ReactFlow idea-graph app with a tasteful dark v0-grade UI, 4 differentiated node kinds, ancestor-context AI calls, collapse/summarize, and clean wiring (proxy + lib/api). Build/install/serve are all green; visual + interaction probes show no errors. Two real gaps: (a) AI nodes cannot be edited in place and re-run with a critique attached; (b) backend save/open endpoints exist and round-trip via curl but are not surfaced in the UI. Primary /api/generate returned 502 in this env because the upstream Claude client isn't configured (env issue, not code bug).",
+  "gaps": [
+    "POST /api/generate returns 502 'LLM call failed' (ai_switch.get_base_claude_client unusable in this env) — primary AI flow cannot be demonstrated end-to-end at runtime even though the wiring is correct.",
+    "Save/open round-trip works in backend (curl verified) but no Toolbar/UI control invokes them — feature is invisible to users.",
+    "AI-authored nodes (ai-question/ai-comment/ai-content) have no Edit affordance; pencil button is gated to kind==='user' (IdeaNode.tsx:143). Users cannot attach an in-place critique and re-process.",
+    "Frontend build is slow (88s) but completes.",
+    "Layout linter flagged sibling-overlap among React Flow panels — false positive (intentionally stacked), but worth noting."
+  ],
+  "strengths": [
+    "Strong v0-grade dark UI: deliberate slate/indigo palette, lucide icons, kind-specific chip+ring colors clearly differentiate user/question/comment/idea nodes.",
+    "Rich per-node action set (ai-expand, ai-answer, rephrase, elaborate, counter, expand, critique, alternative, summarize, add-child) with context-aware ancestor prompts.",
+    "Collapse + descendant count + AI-summary-of-subtree chip = real multi-level abstraction control, not just zoom.",
+    "Clean ReactFlow integration with minimap, controls, animated edges during loading, drag-to-position persisted to state.",
+    "No uncaught errors, no dead-click controls in probe, mobile viewport renders without horizontal scroll."
+  ],
+  "layout_issues": [],
+  "interaction_issues": [
+    "Save/open backend endpoints have no UI affordance — users cannot persist or reopen graphs from the frontend.",
+    "AI-generated nodes lack an in-place edit pencil — only user-kind nodes can be edited, blocking the critique-and-re-run flow."
+  ]
+}
+```

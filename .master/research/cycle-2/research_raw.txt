@@ -1,0 +1,71 @@
+## CHECKLIST_ITEMS
+
+### Item: Multilevel abstraction / hierarchical zoom
+CRITERION: The canvas exposes levels of abstraction at runtime (e.g., pan/zoom, collapse/expand of subtrees, or AI-generated summary nodes that stand in for descendants).
+SCALE: yes/no
+ANGLES: zoom & collapse controls present | summarize action replaces/annotates a parent with a subtree summary
+SOURCE: https://arxiv.org/abs/2305.11483
+QUOTE: "Sensecape empowers users to explore more topics and structure their knowledge hierarchically, thanks to the externalization of levels of abstraction."
+
+### Item: Non-linear spatial organization of LLM content
+CRITERION: Users can spatially arrange granular pieces of AI/user content on a 2D canvas rather than being constrained to a linear chat transcript.
+SCALE: yes/no
+ANGLES: free node placement | edges/links between nodes
+SOURCE: https://arxiv.org/abs/2305.11483
+QUOTE: "they often require working in a nonlinear manner — e.g., to arrange information spatially to organize and make sense of it, current interfaces for interacting with LLMs are generally linear to support conversational interaction."
+
+### Item: Granular node-level direct manipulation of AI output
+CRITERION: Each node is independently interactive — the user can click/select a single node and trigger an AI action (expand, ask, comment, summarize) scoped to that node's context.
+SCALE: yes/no
+ANGLES: per-node action menu | context-specific prompts tied to selected node
+SOURCE: https://arxiv.org/abs/2305.11473
+QUOTE: "users can interact with the diagrams to flexibly adjust the graphical presentation and to submit context-specific prompts to obtain more information."
+
+### Item: Distinct node types for user vs AI content
+CRITERION: The UI visually distinguishes the kind of each node (user idea, AI question, AI answer, comment) so provenance is clear.
+SCALE: yes/no
+ANGLES: visual styling per type | type-appropriate affordances
+SOURCE: https://arxiv.org/abs/2305.11473
+QUOTE: "Graphologue employs novel prompting strategies and interface designs to extract entities and relationships from LLM responses and constructs node-link diagrams in real-time."
+
+### Item: Mixed-initiative interaction shifting between user and AI
+CRITERION: The system supports iterative back-and-forth where either the user or the AI can take initiative (e.g., AI proposes follow-up questions; user accepts, edits, or ignores).
+SCALE: yes/no
+ANGLES: AI-generated questions appear as nodes | user can convert/edit AI nodes
+SOURCE: https://arxiv.org/abs/2307.10811
+QUOTE: "there appears to be a three-stage iterative Human-AI Co-creativity process that includes Ideation, Illumination, and Implementation stages that champions the human in a dominant role, in addition to mixed and shifting levels of initiative that exist between humans and LLMs."
+
+### Item: Scaffolding divergent exploration before convergence
+CRITERION: The tool offers affordances for divergent thinking (multiple alternative branches/questions from a node) rather than only producing a single rendered answer.
+SCALE: yes/no
+ANGLES: branching alternatives per prompt | controls to diverge vs converge
+SOURCE: https://arxiv.org/abs/2512.18388
+QUOTE: "popular chatbot-based interfaces often prioritize execution, generating fully rendered artifacts right away. This issue can lead to premature convergence and design fixation, where users are being anchored to initial outputs."
+
+### Item: Iterative cycles of proposal, critique, revision on nodes
+CRITERION: A node, once produced by AI, can be critiqued or revised in place by the user and re-processed by AI ("act accordingly" after interaction).
+SCALE: yes/no
+ANGLES: edit-in-place on AI nodes | re-run with user comment/critique attached
+SOURCE: https://arxiv.org/abs/2507.17774
+QUOTE: "AI is not merely used for automation or efficiency gains, but actively participates in ideation, visual conceptualization, and decision-making ... that engage designers in iterative cycles of proposal, critique, and revision."
+
+### Item: Persistence of the graph workspace (save/load)
+CRITERION: The graph (nodes, edges, positions, types) can be saved and reopened end-to-end; the Save endpoint exists and returns success, not 404.
+SCALE: yes/no
+ANGLES: backend POST /api/save + /api/open implemented | round-trip restores graph state
+SOURCE: https://arxiv.org/abs/2305.11483
+QUOTE: "Sensecape, an interactive system designed to support complex information tasks with an LLM by enabling users to (1) manage the complexity of information through multilevel abstraction and (2) switch seamlessly between foraging and sensemaking."
+
+### Item: Real-time, low-latency graph construction
+CRITERION: AI-produced nodes and edges appear on the canvas in real time as the user interacts, without forcing a full-page reload or modal dialog.
+SCALE: yes/no
+ANGLES: incremental node insertion | streaming or progressive rendering
+SOURCE: https://arxiv.org/abs/2305.11473
+QUOTE: "Graphologue ... extract entities and relationships from LLM responses and constructs node-link diagrams in real-time."
+
+### Item: Smooth switching between foraging and sensemaking views
+CRITERION: Users can fluidly move between gathering new content (expanding nodes) and organizing/synthesizing existing content (grouping, summarizing) without leaving the canvas.
+SCALE: yes/no
+ANGLES: in-canvas grouping/linking | summarize action wired to subtree
+SOURCE: https://arxiv.org/abs/2305.11483
+QUOTE: "switch seamlessly between foraging and sensemaking."

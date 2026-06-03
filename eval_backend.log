@@ -1,6 +1,53 @@
-INFO:     Started server process [7816]
+INFO:     Started server process [9162]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-ERROR:    [Errno 98] error while attempting to bind on address ('0.0.0.0', 8000): address already in use
-INFO:     Waiting for application shutdown.
-INFO:     Application shutdown complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57648 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57664 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52050 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52054 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52062 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52078 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52082 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52088 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52094 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52106 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52122 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42676 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42688 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42694 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42700 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42702 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42712 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42722 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42726 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42734 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:42742 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33450 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33456 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33468 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33478 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33490 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33500 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33510 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33524 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33538 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33554 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58516 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58520 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58534 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58550 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58552 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58556 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58572 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58574 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58580 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58596 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57110 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57122 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56954 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50590 - "GET /api/open?name=default HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50592 - "POST /api/save HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50596 - "POST /api/save HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50612 - "POST /api/save HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37070 - "POST /api/generate HTTP/1.1" 422 Unprocessable Content

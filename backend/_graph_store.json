@@ -1,5 +1,17 @@
 {
   "t": {
     "x": 1
+  },
+  "default": {
+    "nodes": [
+      {
+        "id": "root_mpxn0tgb_2",
+        "parentId": null,
+        "kind": "user",
+        "text": "What if AI didn't just answer \u2014 it helped me think in branches?",
+        "x": 480,
+        "y": 80
+      }
+    ]
   }
 }

@@ -56,3 +56,20 @@ gly
 **Eval summary:** A polished Vite+React+TS+Tailwind+ReactFlow idea-graph app with a tasteful dark v0-grade UI, 4 differentiated node kinds, ancestor-context AI calls, collapse/summarize, and clean wiring (proxy + lib/api). Build/install/serve are all green; visual + interaction probes show no errors. Two real gaps: (a) AI nodes cannot be edited in place and re-run with a critique attached; (b) backend save/open end
 
 ---
+
+## Cycle 3 (research-swe-eval) — 2026-06-03 13:42
+**Verdict:** approve
+
+**New checklist items (8):**
+- [yes/no] Users can directly edit the text of AI-generated content units (not only user-authored ones) in place within the canvas. *([Suh et al. 2023](https://arxiv.org/abs/2305.11483): "Sensecape is an interactive system designed to support complex information tasks with an LLM by enabling users to manage the complexity of information through multilevel abstraction and switch seamlessly between foraging and sensemaking.")*
+- [yes/no] After a user edits an AI node, the system offers an explicit affordance to re-invoke the model (e.g., critique/regenerate) using the edited text as input. *([Maram et al. 2025](https://arxiv.org/abs/2510.24469))*
+- [yes/no] The interface supports iterative cycles of generate → user revision → re-generation visible as discrete steps the user controls. *([Huang et al. 2025](https://arxiv.org/abs/2504.14827): "LACE, a co-creative system enabling professional artists to leverage generative AI through controlled prompting and iterative refinement within Photoshop.")*
+- [yes/no] The system represents LLM exchanges as a non-linear node-link graph rather than a linear chat, enabling navigation and re-engaging the model from arbitrary nodes. *([Jiang et al. 2023](https://arxiv.org/abs/2305.11473): "Graphologue is an interactive system that converts text-based responses from LLMs into graphical diagrams to facilitate information-seeking and question-answering tasks, and enables graphical, non-linear dialogues between humans and LLMs, facilitating information exploration, organization, and comprehension.")*
+- [yes/no] Users can save the current graph state and later reopen it, restoring nodes, content, and structure end-to-end through the UI. *([Fok et al. 2024](https://arxiv.org/abs/2405.01501): "Marco is introduced, a mixed-initiative workspace supporting sensemaking over diverse business document collections that reduces the cognitive costs of extracting and structuring information, allowing users to prioritize comparative synthesis and decision making processes.")*
+- [yes/no] When a model or backend call fails, the UI surfaces an actionable, human-readable error with guidance rather than a generic failure or silent no-op. *([Barman et al. 2024](https://www.semanticscholar.org/paper/47cc7251e4c37d92f1ffda328db78c5f28cb2027))*
+- [yes/no] Users can accept, edit, or discard any AI-generated node, with the AI never taking final-arbiter control over the canvas state. *([Ackerman 2025](https://arxiv.org/abs/2511.18182): "The CIL proposes a disciplined structure for dynamic human-AI collaboration, guiding the strategic integration of diverse AI teammates who function as collaborators while the human remains the final arbiter for ethical alignment and creative integrity.")*
+- [yes/no] The UI visually marks AI-generated content (vs. user-authored) and signals uncertainty/provenance to discourage overtrust in plausible-looking outputs. *([Li et al. 2025](https://arxiv.org/abs/2505.21512))*
+
+**Eval summary:** Polished v0-grade Vite+React+TS+Tailwind+React Flow prototype that fully realizes the AI-idea-graph design space. Backend (FastAPI) and frontend wire up end-to-end, save/open round-trips work, every interaction in the probe produced state changes with zero dead-clicks or interaction errors, and the AI-node-critique/re-run loop is genuinely implemented. No baseline or research criterion failed.
+
+---

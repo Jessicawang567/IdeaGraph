@@ -1,0 +1,638 @@
+{
+  "url": "http://localhost:5173/",
+  "channel": "chrome",
+  "readme_provided": true,
+  "steps_taken": 8,
+  "urls_visited": [
+    "http://localhost:5173/"
+  ],
+  "screenshots": [
+    {
+      "step": 0,
+      "action": "initial",
+      "screenshot": "eval_explore/step_000_initial.png"
+    },
+    {
+      "step": 1,
+      "action": "fill 'What are you exploring?'",
+      "screenshot": "eval_explore/step_001.png"
+    },
+    {
+      "step": 2,
+      "action": "click ''",
+      "screenshot": "eval_explore/step_002.png"
+    },
+    {
+      "step": 3,
+      "action": "click ''",
+      "screenshot": "eval_explore/step_003.png"
+    },
+    {
+      "step": 4,
+      "action": "click ''",
+      "screenshot": "eval_explore/step_004.png"
+    },
+    {
+      "step": 5,
+      "action": "click ''",
+      "screenshot": "eval_explore/step_005.png"
+    },
+    {
+      "step": 6,
+      "action": "click ''",
+      "screenshot": "eval_explore/step_006.png"
+    },
+    {
+      "step": 7,
+      "action": "click ''",
+      "screenshot": "eval_explore/step_007.png"
+    },
+    {
+      "step": 8,
+      "action": "click 'React Flow'",
+      "screenshot": "eval_explore/step_008.png"
+    }
+  ],
+  "no_change_interactions": [],
+  "interaction_errors": [],
+  "console_errors_during_exploration": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "step": -1
+    }
+  ],
+  "layout_findings_per_step": [
+    {
+      "step": 1,
+      "action": "fill",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "fill",
+      "target": "What are you exploring?",
+      "target_tag": "input",
+      "url_before": "http://localhost:5173/",
+      "url_after": "http://localhost:5173/",
+      "url_changed": false,
+      "dom_mutations": 268,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_001.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "action": "click",
+      "target": "",
+      "target_tag": "svg",
+      "url_before": "http://localhost:5173/",
+      "url_after": "http://localhost:5173/",
+      "url_changed": false,
+      "dom_mutations": 258,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_002.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "action": "click",
+      "target": "",
+      "target_tag": "path",
+      "url_before": "http://localhost:5173/",
+      "url_after": "http://localhost:5173/",
+      "url_changed": false,
+      "dom_mutations": 137,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_003.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "action": "click",
+      "target": "",
+      "target_tag": "path",
+      "url_before": "http://localhost:5173/",
+      "url_after": "http://localhost:5173/",
+      "url_changed": false,
+      "dom_mutations": 136,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_004.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "action": "click",
+      "target": "",
+      "target_tag": "path",
+      "url_before": "http://localhost:5173/",
+      "url_after": "http://localhost:5173/",
+      "url_changed": false,
+      "dom_mutations": 135,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_005.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "action": "click",
+      "target": "",
+      "target_tag": "path",
+      "url_before": "http://localhost:5173/",
+      "url_after": "http://localhost:5173/",
+      "url_changed": false,
+      "dom_mutations": 133,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_006.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "action": "click",
+      "target": "",
+      "target_tag": "path",
+      "url_before": "http://localhost:5173/",
+      "url_after": "http://localhost:5173/",
+      "url_changed": false,
+      "dom_mutations": 124,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_007.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "action": "click",
+      "target": "React Flow",
+      "target_tag": "a",
+      "url_before": "http://localhost:5173/",
+      "url_after": "http://localhost:5173/",
+      "url_changed": false,
+      "dom_mutations": 122,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_008.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    }
+  ],
+  "ok": true
+}

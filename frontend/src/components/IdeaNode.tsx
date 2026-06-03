@@ -19,6 +19,7 @@ import {
   ChevronDown,
   ChevronRight,
   Layers,
+  RefreshCw,
 } from "lucide-react";
 import { Button } from "./Button";
 import type { ActionKind, IdeaNodeData, NodeKind } from "@/lib/types";
@@ -140,7 +141,7 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
                 <Layers className="h-3.5 w-3.5" />
               </button>
             )}
-            {data.kind === "user" && !editing && (
+            {!editing && (
               <button
                 onClick={() => setEditing(true)}
                 className="p-1 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-700/60"
@@ -209,6 +210,18 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
 
         {!editing && !data.loading && (
           <div className="mt-3 flex flex-wrap gap-1.5 pt-2 border-t border-slate-700/60">
+            {data.edited && data.kind !== "user" && (
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() => data.onAction("critique", id)}
+                className="nodrag"
+                title="Re-run AI critique on your edited text"
+              >
+                <RefreshCw className="h-3 w-3" />
+                Re-run with critique
+              </Button>
+            )}
             {actions.map((a) => (
               <Button
                 key={a.action}

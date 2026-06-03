@@ -18,6 +18,7 @@ export interface IdeaNodeData {
   collapsed?: boolean;
   descendantCount?: number;
   summary?: string;
+  edited?: boolean;
   onAction: (action: ActionKind | "user-expand" | "summarize-subtree", nodeId: string) => void;
   onEdit: (nodeId: string, text: string) => void;
   onDelete: (nodeId: string) => void;
