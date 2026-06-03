@@ -16,6 +16,9 @@ import {
   Reply,
   Wand2,
   ShieldAlert,
+  ChevronDown,
+  ChevronRight,
+  Layers,
 } from "lucide-react";
 import { Button } from "./Button";
 import type { ActionKind, IdeaNodeData, NodeKind } from "@/lib/types";
@@ -116,6 +119,27 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
             {meta.label}
           </span>
           <div className="flex items-center gap-0.5">
+            {(data.descendantCount ?? 0) > 0 && (
+              <button
+                onClick={() => data.onToggleCollapse(id)}
+                className="p-1 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-700/60 flex items-center gap-0.5"
+                aria-label={data.collapsed ? "Expand subtree" : "Collapse subtree"}
+                title={data.collapsed ? `Expand (${data.descendantCount} hidden)` : "Collapse subtree"}
+              >
+                {data.collapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                <span className="text-[10px] tabular-nums">{data.descendantCount}</span>
+              </button>
+            )}
+            {(data.descendantCount ?? 0) > 0 && (
+              <button
+                onClick={() => data.onAction("summarize-subtree", id)}
+                className="p-1 rounded text-slate-400 hover:text-indigo-200 hover:bg-indigo-500/10"
+                aria-label="Summarize subtree"
+                title="Replace subtree with AI summary"
+              >
+                <Layers className="h-3.5 w-3.5" />
+              </button>
+            )}
             {data.kind === "user" && !editing && (
               <button
                 onClick={() => setEditing(true)}
@@ -165,6 +189,15 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
           <p className="text-sm text-slate-100 whitespace-pre-wrap leading-relaxed">
             {data.text || <span className="text-muted italic">Empty — click edit to write</span>}
           </p>
+        )}
+
+        {data.summary && !editing && (
+          <div className="mt-2 rounded-md border border-indigo-400/30 bg-indigo-500/5 px-2 py-1.5">
+            <p className="text-[10px] uppercase tracking-wider text-indigo-300 mb-0.5 flex items-center gap-1">
+              <Layers className="h-3 w-3" /> AI summary of subtree
+            </p>
+            <p className="text-xs text-indigo-100 leading-snug whitespace-pre-wrap">{data.summary}</p>
+          </div>
         )}
 
         {data.loading && (

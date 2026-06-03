@@ -15,7 +15,11 @@ export interface IdeaNodeData {
   kind: NodeKind;
   text: string;
   loading?: boolean;
-  onAction: (action: ActionKind | "user-expand", nodeId: string) => void;
+  collapsed?: boolean;
+  descendantCount?: number;
+  summary?: string;
+  onAction: (action: ActionKind | "user-expand" | "summarize-subtree", nodeId: string) => void;
   onEdit: (nodeId: string, text: string) => void;
   onDelete: (nodeId: string) => void;
+  onToggleCollapse: (nodeId: string) => void;
 }

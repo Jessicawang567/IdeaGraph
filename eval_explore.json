@@ -2,7 +2,7 @@
   "url": "http://localhost:5173/",
   "channel": "chrome",
   "readme_provided": true,
-  "steps_taken": 25,
+  "steps_taken": 8,
   "urls_visited": [
     "http://localhost:5173/"
   ],
@@ -14,8 +14,28 @@
     },
     {
       "step": 1,
-      "action": "fill ''",
+      "action": "fill 'What are you exploring?'",
       "screenshot": "eval_explore/step_001.png"
+    },
+    {
+      "step": 2,
+      "action": "click ''",
+      "screenshot": "eval_explore/step_002.png"
+    },
+    {
+      "step": 3,
+      "action": "click ''",
+      "screenshot": "eval_explore/step_003.png"
+    },
+    {
+      "step": 4,
+      "action": "click ''",
+      "screenshot": "eval_explore/step_004.png"
+    },
+    {
+      "step": 5,
+      "action": "click ''",
+      "screenshot": "eval_explore/step_005.png"
     },
     {
       "step": 6,
@@ -29,58 +49,17 @@
     },
     {
       "step": 8,
-      "action": "click ''",
+      "action": "click 'React Flow'",
       "screenshot": "eval_explore/step_008.png"
     }
   ],
-  "no_change_interactions": [
-    "svg '' at (935,28) \u2014 no response",
-    "path '' at (1129,28) \u2014 no response",
-    "path '' at (1132,23) \u2014 no response",
-    "path '' at (1005,156) \u2014 no response",
-    "path '' at (1005,150) \u2014 no response",
-    "path '' at (799,278) \u2014 no response",
-    "path '' at (934,278) \u2014 no response",
-    "path '' at (937,275) \u2014 no response",
-    "path '' at (953,308) \u2014 no response",
-    "circle '' at (979,311) \u2014 no response",
-    "path '' at (979,310) \u2014 no response",
-    "path '' at (1005,311) \u2014 no response",
-    "path '' at (655,311) \u2014 no response",
-    "path '' at (655,305) \u2014 no response",
-    "path '' at (449,394) \u2014 no response",
-    "path '' at (584,394) \u2014 no response",
-    "path '' at (587,391) \u2014 no response",
-    "path '' at (603,424) \u2014 no response",
-    "circle '' at (629,427) \u2014 no response",
-    "path '' at (629,426) \u2014 no response"
-  ],
+  "no_change_interactions": [],
   "interaction_errors": [],
   "console_errors_during_exploration": [
     {
       "type": "error",
       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
       "step": -1
-    },
-    {
-      "type": "error",
-      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-      "step": 3
-    },
-    {
-      "type": "error",
-      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-      "step": 6
-    },
-    {
-      "type": "error",
-      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-      "step": 7
-    },
-    {
-      "type": "error",
-      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-      "step": 8
     }
   ],
   "layout_findings_per_step": [
@@ -89,24 +68,153 @@
       "action": "fill",
       "issues": [
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: main.relative \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.dot-grid \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: svg"
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
         },
         {
-          "type": "viewport-overflow",
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
           "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.relative \"RootYouWhat are we exploring today?\""
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "action": "click",
+      "issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
         }
       ]
     },
@@ -115,24 +223,29 @@
       "action": "click",
       "issues": [
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: main.relative \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.dot-grid \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: svg"
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
         },
         {
-          "type": "viewport-overflow",
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
           "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.relative \"RootYouWhat are we exploring today?\""
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
         }
       ]
     },
@@ -141,24 +254,29 @@
       "action": "click",
       "issues": [
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: main.relative \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.dot-grid \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: svg"
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
         },
         {
-          "type": "viewport-overflow",
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
           "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.relative \"RootYouWhat are we exploring today?\""
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
         }
       ]
     },
@@ -167,24 +285,29 @@
       "action": "click",
       "issues": [
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: main.relative \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.dot-grid \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: svg"
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
         },
         {
-          "type": "viewport-overflow",
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
           "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.relative \"RootYouWhat are we exploring today?\""
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
         }
       ]
     }
@@ -193,35 +316,40 @@
     {
       "step": 1,
       "action": "fill",
-      "target": "",
+      "target": "What are you exploring?",
       "target_tag": "input",
       "url_before": "http://localhost:5173/",
       "url_after": "http://localhost:5173/",
       "url_changed": false,
-      "dom_mutations": 16,
+      "dom_mutations": 268,
       "state_changed": true,
       "console_errors": [],
       "screenshot": "eval_explore/step_001.png",
       "layout_issues": [
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: main.relative \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.dot-grid \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: svg"
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
         },
         {
-          "type": "viewport-overflow",
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
           "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.relative \"RootYouWhat are we exploring today?\""
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
         }
       ]
     },
@@ -233,9 +361,37 @@
       "url_before": "http://localhost:5173/",
       "url_after": "http://localhost:5173/",
       "url_changed": false,
-      "dom_mutations": 2,
-      "state_changed": false,
-      "console_errors": []
+      "dom_mutations": 258,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_002.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
     },
     {
       "step": 3,
@@ -245,13 +401,35 @@
       "url_before": "http://localhost:5173/",
       "url_after": "http://localhost:5173/",
       "url_changed": false,
-      "dom_mutations": 3,
-      "state_changed": false,
-      "console_errors": [
+      "dom_mutations": 137,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_003.png",
+      "layout_issues": [
         {
-          "type": "error",
-          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-          "step": 3
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
         }
       ]
     },
@@ -263,9 +441,37 @@
       "url_before": "http://localhost:5173/",
       "url_after": "http://localhost:5173/",
       "url_changed": false,
-      "dom_mutations": 1,
-      "state_changed": false,
-      "console_errors": []
+      "dom_mutations": 136,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_004.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
     },
     {
       "step": 5,
@@ -275,9 +481,37 @@
       "url_before": "http://localhost:5173/",
       "url_after": "http://localhost:5173/",
       "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
+      "dom_mutations": 135,
+      "state_changed": true,
+      "console_errors": [],
+      "screenshot": "eval_explore/step_005.png",
+      "layout_issues": [
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
+        },
+        {
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
+          "severity": "warning",
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
+        }
+      ]
     },
     {
       "step": 6,
@@ -287,36 +521,35 @@
       "url_before": "http://localhost:5173/",
       "url_after": "http://localhost:5173/",
       "url_changed": false,
-      "dom_mutations": 9,
+      "dom_mutations": 133,
       "state_changed": true,
-      "console_errors": [
-        {
-          "type": "error",
-          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-          "step": 6
-        }
-      ],
+      "console_errors": [],
       "screenshot": "eval_explore/step_006.png",
       "layout_issues": [
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: main.relative \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.dot-grid \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: svg"
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
         },
         {
-          "type": "viewport-overflow",
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
           "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.relative \"RootYouWhat are we exploring today?\""
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
         }
       ]
     },
@@ -328,283 +561,77 @@
       "url_before": "http://localhost:5173/",
       "url_after": "http://localhost:5173/",
       "url_changed": false,
-      "dom_mutations": 8,
+      "dom_mutations": 124,
       "state_changed": true,
-      "console_errors": [
-        {
-          "type": "error",
-          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-          "step": 7
-        }
-      ],
+      "console_errors": [],
       "screenshot": "eval_explore/step_007.png",
       "layout_issues": [
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: main.relative \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.dot-grid \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: svg"
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
         },
         {
-          "type": "viewport-overflow",
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
           "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.relative \"RootYouWhat are we exploring today?\""
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
         }
       ]
     },
     {
       "step": 8,
       "action": "click",
-      "target": "",
-      "target_tag": "path",
+      "target": "React Flow",
+      "target_tag": "a",
       "url_before": "http://localhost:5173/",
       "url_after": "http://localhost:5173/",
       "url_changed": false,
-      "dom_mutations": 8,
+      "dom_mutations": 122,
       "state_changed": true,
-      "console_errors": [
-        {
-          "type": "error",
-          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
-          "step": 8
-        }
-      ],
+      "console_errors": [],
       "screenshot": "eval_explore/step_008.png",
       "layout_issues": [
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: main.relative \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.dot-grid \"RootYouWhat are we exploring today?\""
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
         },
         {
-          "type": "viewport-overflow",
-          "severity": "warning",
-          "description": "Overflows right edge by 3008px: svg"
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
         },
         {
-          "type": "viewport-overflow",
+          "type": "sibling-overlap",
+          "severity": "error",
+          "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+        },
+        {
+          "type": "tiny-interactive",
           "severity": "warning",
-          "description": "Overflows right edge by 3008px: div.relative \"RootYouWhat are we exploring today?\""
+          "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
         }
       ]
-    },
-    {
-      "step": 9,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 2,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 10,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 11,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 12,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 13,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 14,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 15,
-      "action": "click",
-      "target": "",
-      "target_tag": "circle",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 1,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 16,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 17,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 18,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 3,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 19,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 20,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 21,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 22,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 23,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 24,
-      "action": "click",
-      "target": "",
-      "target_tag": "circle",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
-    },
-    {
-      "step": 25,
-      "action": "click",
-      "target": "",
-      "target_tag": "path",
-      "url_before": "http://localhost:5173/",
-      "url_after": "http://localhost:5173/",
-      "url_changed": false,
-      "dom_mutations": 0,
-      "state_changed": false,
-      "console_errors": []
     }
   ],
   "ok": true

@@ -2,6 +2,7 @@ import * as React from "react";
 import ReactFlow, {
   Background,
   Controls,
+  MiniMap,
   type Edge,
   type Node,
   type NodeChange,
@@ -30,6 +31,8 @@ interface RawNode {
   x: number;
   y: number;
   loading?: boolean;
+  collapsed?: boolean;
+  summary?: string;
 }
 
 const SEED_TOPIC = "Designing tools that make people smarter";
@@ -77,7 +80,7 @@ function InnerApp() {
   );
 
   const handleAction = React.useCallback(
-    async (action: ActionKind | "user-expand", nodeId: string) => {
+    async (action: ActionKind | "user-expand" | "summarize-subtree", nodeId: string) => {
       const node = raw.find((n) => n.id === nodeId);
       if (!node) return;
       const siblings = raw.filter((n) => n.parentId === nodeId);
@@ -91,6 +94,52 @@ function InnerApp() {
           ...childPosition(node, siblings.length, siblings.length + 1),
         };
         setRaw((prev) => [...prev, newNode]);
+        return;
+      }
+
+      if (action === "summarize-subtree") {
+        // Gather descendants' text as "ancestors" context for the summarize prompt.
+        const childrenOf = new Map<string, RawNode[]>();
+        raw.forEach((n) => {
+          if (n.parentId) {
+            const arr = childrenOf.get(n.parentId) ?? [];
+            arr.push(n);
+            childrenOf.set(n.parentId, arr);
+          }
+        });
+        const descendants: RawNode[] = [];
+        const stack = [...(childrenOf.get(nodeId) ?? [])];
+        while (stack.length) {
+          const cur = stack.pop()!;
+          descendants.push(cur);
+          (childrenOf.get(cur.id) ?? []).forEach((c) => stack.push(c));
+        }
+        if (descendants.length === 0) {
+          toast.error("Nothing to summarize — this node has no children.");
+          return;
+        }
+        setRaw((prev) => prev.map((n) => (n.id === nodeId ? { ...n, loading: true } : n)));
+        try {
+          const ancestorsCtx = descendants.map((d) => ({ kind: d.kind, text: d.text }));
+          const children = await generateChildren({
+            action: "summarize",
+            node_kind: node.kind,
+            node_text: node.text,
+            ancestors: ancestorsCtx,
+            root_topic: topic || undefined,
+          });
+          const summaryText = children[0]?.text ?? "";
+          setRaw((prev) =>
+            prev.map((n) =>
+              n.id === nodeId
+                ? { ...n, loading: false, summary: summaryText, collapsed: true }
+                : n
+            )
+          );
+        } catch (e: any) {
+          toast.error(e?.message ?? "Summarize failed");
+          setRaw((prev) => prev.map((n) => (n.id === nodeId ? { ...n, loading: false } : n)));
+        }
         return;
       }
 
@@ -126,6 +175,10 @@ function InnerApp() {
     [raw, topic, ancestorsOf, toast]
   );
 
+  const handleToggleCollapse = React.useCallback((id: string) => {
+    setRaw((prev) => prev.map((n) => (n.id === id ? { ...n, collapsed: !n.collapsed } : n)));
+  }, []);
+
   const handleEdit = React.useCallback((id: string, text: string) => {
     setRaw((prev) => prev.map((n) => (n.id === id ? { ...n, text } : n)));
   }, []);
@@ -152,29 +205,70 @@ function InnerApp() {
     });
   }, []);
 
+  // Build child index + collapsed-hidden set
+  const { hidden, descendantCounts } = React.useMemo(() => {
+    const childrenOf = new Map<string, string[]>();
+    raw.forEach((n) => {
+      if (n.parentId) {
+        const arr = childrenOf.get(n.parentId) ?? [];
+        arr.push(n.id);
+        childrenOf.set(n.parentId, arr);
+      }
+    });
+    const counts = new Map<string, number>();
+    // descendant count (post-order)
+    const countOf = (id: string): number => {
+      if (counts.has(id)) return counts.get(id)!;
+      const kids = childrenOf.get(id) ?? [];
+      let total = kids.length;
+      for (const k of kids) total += countOf(k);
+      counts.set(id, total);
+      return total;
+    };
+    raw.forEach((n) => countOf(n.id));
+
+    const hiddenSet = new Set<string>();
+    raw.forEach((n) => {
+      if (!n.collapsed) return;
+      const stack = [...(childrenOf.get(n.id) ?? [])];
+      while (stack.length) {
+        const cur = stack.pop()!;
+        hiddenSet.add(cur);
+        (childrenOf.get(cur) ?? []).forEach((c) => stack.push(c));
+      }
+    });
+    return { hidden: hiddenSet, descendantCounts: counts };
+  }, [raw]);
+
   // Build RF nodes/edges
   const nodes = React.useMemo<Node<IdeaNodeData>[]>(
     () =>
-      raw.map((n) => ({
-        id: n.id,
-        type: "idea",
-        position: { x: n.x, y: n.y },
-        data: {
-          kind: n.kind,
-          text: n.text,
-          loading: n.loading,
-          onAction: handleAction,
-          onEdit: handleEdit,
-          onDelete: handleDelete,
-        },
-      })),
-    [raw, handleAction, handleEdit, handleDelete]
+      raw
+        .filter((n) => !hidden.has(n.id))
+        .map((n) => ({
+          id: n.id,
+          type: "idea",
+          position: { x: n.x, y: n.y },
+          data: {
+            kind: n.kind,
+            text: n.text,
+            loading: n.loading,
+            collapsed: n.collapsed,
+            descendantCount: descendantCounts.get(n.id) ?? 0,
+            summary: n.summary,
+            onAction: handleAction,
+            onEdit: handleEdit,
+            onDelete: handleDelete,
+            onToggleCollapse: handleToggleCollapse,
+          },
+        })),
+    [raw, hidden, descendantCounts, handleAction, handleEdit, handleDelete, handleToggleCollapse]
   );
 
   const edges = React.useMemo<Edge[]>(
     () =>
       raw
-        .filter((n) => n.parentId)
+        .filter((n) => n.parentId && !hidden.has(n.id) && !hidden.has(n.parentId!))
         .map((n) => ({
           id: `${n.parentId}->${n.id}`,
           source: n.parentId!,
@@ -183,7 +277,7 @@ function InnerApp() {
           animated: !!n.loading,
           markerEnd: { type: MarkerType.ArrowClosed, color: "#475569" },
         })),
-    [raw]
+    [raw, hidden]
   );
 
   const onNodesChange = React.useCallback((changes: NodeChange[]) => {
@@ -232,12 +326,31 @@ function InnerApp() {
             nodeTypes={nodeTypes}
             fitView
             fitViewOptions={{ padding: 0.3, maxZoom: 1 }}
-            minZoom={0.3}
-            maxZoom={1.5}
+            minZoom={0.1}
+            maxZoom={2}
+            panOnScroll
+            zoomOnScroll
+            zoomOnPinch
             proOptions={{ hideAttribution: false }}
           >
             <Background gap={24} size={1} color="#1f2632" />
             <Controls showInteractive={false} />
+            <MiniMap
+              pannable
+              zoomable
+              maskColor="rgba(15,23,42,0.6)"
+              nodeColor={(n) => {
+                const kind = (n.data as IdeaNodeData | undefined)?.kind;
+                switch (kind) {
+                  case "user": return "#6366f1";
+                  case "ai-question": return "#f59e0b";
+                  case "ai-comment": return "#f43f5e";
+                  case "ai-content": return "#10b981";
+                  default: return "#64748b";
+                }
+              }}
+              style={{ background: "rgba(15,23,42,0.85)", border: "1px solid #1f2632" }}
+            />
           </ReactFlow>
           {raw.length === 0 && <EmptyState onSeed={addRoot} />}
         </div>

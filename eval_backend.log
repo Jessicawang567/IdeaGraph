@@ -1,12 +1,6 @@
-INFO:     Started server process [6335]
+INFO:     Started server process [7816]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-INFO:     127.0.0.1:48528 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52700 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55066 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:46880 - "GET /api/graphs HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:46882 - "POST /api/graphs HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:46896 - "POST /api/graphs HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:46900 - "POST /api/graphs HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:44202 - "POST /api/generate HTTP/1.1" 502 Bad Gateway
+ERROR:    [Errno 98] error while attempting to bind on address ('0.0.0.0', 8000): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.

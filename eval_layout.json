@@ -8,26 +8,31 @@
   "nav_error": "",
   "issues": [
     {
-      "type": "viewport-overflow",
-      "severity": "warning",
-      "description": "Overflows right edge by 3008px: main.relative \"RootYouWhat are we exploring today?\""
+      "type": "sibling-overlap",
+      "severity": "error",
+      "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel\""
     },
     {
-      "type": "viewport-overflow",
-      "severity": "warning",
-      "description": "Overflows right edge by 3008px: div.dot-grid \"RootYouWhat are we exploring today?\""
+      "type": "sibling-overlap",
+      "severity": "error",
+      "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow mini map\"\""
     },
     {
-      "type": "viewport-overflow",
-      "severity": "warning",
-      "description": "Overflows right edge by 3008px: svg"
+      "type": "sibling-overlap",
+      "severity": "error",
+      "description": "Overlap: \"div.react-flow__renderer \"Your ideaWhat if AI didn't just ans\"\" and \"div.react-flow__panel \"React Flow\"\""
     },
     {
-      "type": "viewport-overflow",
+      "type": "sibling-overlap",
+      "severity": "error",
+      "description": "Overlap: \"div.react-flow__edgelabel-renderer\" and \"div.react-flow__nodes \"Your ideaWhat if AI didn't just ans\"\""
+    },
+    {
+      "type": "tiny-interactive",
       "severity": "warning",
-      "description": "Overflows right edge by 3008px: div.relative \"RootYouWhat are we exploring today?\""
+      "description": "Tiny target: a \"React Flow\" is 54\u00d711px"
     }
   ],
-  "issue_count": 4,
+  "issue_count": 5,
   "ok": false
 }

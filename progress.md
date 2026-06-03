@@ -37,3 +37,22 @@ gly
 **Eval summary:** A polished Vite+React+TS+Tailwind prototype with a real 2D node canvas and well-modeled AI action vocabulary (user/question/comment/content kinds, ancestor-aware prompts). UI quality, responsiveness, and research-concept coverage are strong. However, runtime end-to-end wiring is broken: the Save endpoint returns 404 (frontend shows error toast in the interaction probe) and POST /api/generate retur
 
 ---
+
+## Cycle 2 (research-swe-eval) — 2026-06-03 13:30
+**Verdict:** weak-disapprove
+
+**New checklist items (5):**
+- [yes/no] Users can spatially arrange granular pieces of AI/user content on a 2D canvas rather than being constrained to a linear chat transcript. *([Suh et al. 2023](https://arxiv.org/abs/2305.11483): "they often require working in a nonlinear manner — e.g., to arrange information spatially to organize and make sense of it, current interfaces for interacting with LLMs are generally linear to support conversational interaction.")*
+- [yes/no] The tool offers affordances for divergent thinking (multiple alternative branches/questions from a node) rather than only producing a single rendered answer. *([Wen et al. 2025](https://arxiv.org/abs/2512.18388): "popular chatbot-based interfaces often prioritize execution, generating fully rendered artifacts right away. This issue can lead to premature convergence and design fixation, where users are being anchored to initial outputs.")*
+- [yes/no] A node, once produced by AI, can be critiqued or revised in place by the user and re-processed by AI with that critique attached. *([Liu 2025](https://arxiv.org/abs/2507.17774))*
+- [yes/no] The graph (nodes, edges, positions, types) can be saved and reopened end-to-end; save/open endpoints exist and restore the prior state. *([Suh et al. 2023](https://arxiv.org/abs/2305.11483): "Sensecape, an interactive system designed to support complex information tasks with an LLM by enabling users to (1) manage the complexity of information through multilevel abstraction and (2) switch seamlessly between foraging and sensemaking.")*
+- [yes/no] AI-produced nodes and edges appear on the canvas in real time as the user interacts, without forcing a full-page reload or blocking modal. *([Jiang et al. 2023](https://arxiv.org/abs/2305.11473))*
+
+**Failing criteria (3):**
+- Frontend↔backend wiring end-to-end
+- Edit AI node in place + re-run with critique
+- Save/reopen end-to-end
+
+**Eval summary:** A polished Vite+React+TS+Tailwind+ReactFlow idea-graph app with a tasteful dark v0-grade UI, 4 differentiated node kinds, ancestor-context AI calls, collapse/summarize, and clean wiring (proxy + lib/api). Build/install/serve are all green; visual + interaction probes show no errors. Two real gaps: (a) AI nodes cannot be edited in place and re-run with a critique attached; (b) backend save/open end
+
+---

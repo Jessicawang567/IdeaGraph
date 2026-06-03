@@ -1,0 +1,85 @@
+## CHECKLIST_ITEMS
+
+### Item: Nonlinear node-canvas interaction
+CRITERION: The system presents content as discrete nodes on a 2D canvas (not a linear chat transcript) so users can spatially arrange, group, and revisit pieces of an exploration.
+SCALE: yes/no
+ANGLES: spatial arrangement | nonlinear navigation
+SOURCE: https://arxiv.org/abs/2410.10570
+QUOTE: "we developed 'Mindalogue', a system using a non-linear interaction model based on 'nodes + canvas' to enhance user efficiency and freedom while generating structured responses"
+
+### Item: Granular, atomic content units
+CRITERION: Each node represents a single granular piece of content (one idea, one question, one comment) rather than a long mixed response, so individual pieces can be independently manipulated.
+SCALE: yes/no
+ANGLES: information granularity | manipulability
+SOURCE: https://arxiv.org/abs/2305.11473
+QUOTE: "LLM interfaces often present long-winded responses, making it difficult for people to quickly comprehend and interact flexibly with various pieces of information"
+
+### Item: Multilevel abstraction / zoom
+CRITERION: The graph supports moving between levels of abstraction (e.g., zoom, collapse, summarize subgraphs) so users can switch between foraging detail and high-level sensemaking.
+SCALE: yes/no
+ANGLES: hierarchy | sensemaking
+SOURCE: https://arxiv.org/abs/2305.11483
+QUOTE: "Sensecape, an interactive system designed to support complex information tasks with an LLM by enabling users to manage the complexity of information through multilevel abstraction and switch seamlessly between foraging and sensemaking"
+
+### Item: AI as maieutic question-asker
+CRITERION: The AI can generate context-aware questions (not just answers) that prompt the user to reflect and expand their ideas, framed as nodes the user can engage with.
+SCALE: yes/no
+ANGLES: divergent prompting | reflection support
+SOURCE: https://arxiv.org/abs/2603.01314
+QUOTE: "We reframe large language models not as co-authors but as maieutic partners—tools that guide reflection through context-aware questioning rather than producing text on behalf of the user."
+
+### Item: Distinct visual affordances for AI vs. user content
+CRITERION: Nodes are clearly differentiated by source (user idea, AI question, AI comment, AI-generated idea) via visible UI cues so users can tell who authored what.
+SCALE: yes/no
+ANGLES: provenance | attribution
+SOURCE: https://arxiv.org/abs/2502.18357
+QUOTE: "Compared to a human partner, we observed... we examined knowledge workers' views of attribution... AI was assigned less credit for equivalent contributions to co-created work."
+
+### Item: Explicit per-node interaction controls
+CRITERION: Each node exposes explicit UI controls (e.g., expand, ask, critique, branch, summarize) that let users invoke AI actions on that specific node.
+SCALE: yes/no
+ANGLES: direct manipulation | action affordances
+SOURCE: https://arxiv.org/abs/2305.11473
+QUOTE: "Graphologue is an interactive system that converts text-based responses from LLMs into graphical diagrams to facilitate information-seeking and question-answering tasks, and enables graphical, non-linear dialogues between humans and LLMs"
+
+### Item: Context-aware AI responses to interaction
+CRITERION: When the user interacts with a node, the AI's follow-up reflects the local graph context (parent/child/neighbor nodes) rather than treating the request in isolation.
+SCALE: yes/no
+ANGLES: context grounding | conversational memory
+SOURCE: https://arxiv.org/abs/2410.10570
+QUOTE: "their linear interaction methods often force users to repeatedly compare and copy contextual information when handling complex tasks, increasing cognitive load and operational costs"
+
+### Item: User-controllable AI initiative / agency
+CRITERION: Users can control when and how proactively the AI contributes (e.g., on-demand vs. ambient suggestions) to preserve their sense of agency and ownership.
+SCALE: yes/no
+ANGLES: agency | controllability
+SOURCE: https://arxiv.org/abs/2506.21333
+QUOTE: "systems offering high user control lead to greater satisfaction, trust, and a stronger sense of ownership over creative outcomes, and proactive systems, when adaptive and context sensitive, can enhance collaboration"
+
+### Item: Support for divergent ideation stages
+CRITERION: The tool explicitly supports the divergent/prewriting phase (ideation, illumination, implementation) where many partially-developed ideas coexist, rather than forcing premature convergence.
+SCALE: yes/no
+ANGLES: divergent thinking | creative process
+SOURCE: https://arxiv.org/abs/2307.10811
+QUOTE: "there appears to be a three-stage iterative Human-AI Co-creativity process that includes Ideation, Illumination, and Implementation stages that champions the human in a dominant role"
+
+### Item: Adjustable AI assistance granularity
+CRITERION: Users can choose the granularity of AI contributions (e.g., a short question vs. a full sub-branch of ideas) to balance cognitive offloading against preserved agency.
+SCALE: yes/no
+ANGLES: cognitive load | customization
+SOURCE: https://www.semanticscholar.org/paper/fbe95d553e2fbd9880d0288664874253d053e8d3
+QUOTE: "writing tools in the future should have adjustable granularity mechanisms to make the best experiences for people and machines working together"
+
+### Item: AI views without text overwrite
+CRITERION: AI contributions appear as separate suggestions/views (e.g., adjacent nodes) rather than overwriting user-authored content, preserving authorship integrity.
+SCALE: yes/no
+ANGLES: authorship preservation | non-destructive editing
+SOURCE: https://arxiv.org/abs/2403.01055
+QUOTE: "Textfocals supports the writing process by providing LLM-generated summaries, questions, and advice (i.e., LLM views) in a sidebar of a text editor"
+
+### Item: Edges encode semantic relationships
+CRITERION: Edges between nodes carry meaning (e.g., elaborates, questions, contradicts, derived-from) rather than being arbitrary links, so the graph structure itself is informative.
+SCALE: yes/no
+ANGLES: relational semantics | graph structure
+SOURCE: https://arxiv.org/abs/2305.11473
+QUOTE: "Graphologue is an interactive system that converts text-based responses from LLMs into graphical diagrams to facilitate information-seeking and question-answering tasks"

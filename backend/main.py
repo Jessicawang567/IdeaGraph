@@ -251,6 +251,43 @@ async def generate(req: GenerateRequest) -> GenerateResponse:
     return GenerateResponse(children=children)
 
 
+_GRAPH_STORE = pathlib.Path(__file__).resolve().parent / "_graph_store.json"
+
+
+class SaveRequest(BaseModel):
+    graph: dict
+    name: Optional[str] = "default"
+
+
+@app.post("/api/save")
+def save_graph(req: SaveRequest) -> dict:
+    try:
+        data = {}
+        if _GRAPH_STORE.exists():
+            try:
+                data = json.loads(_GRAPH_STORE.read_text())
+            except Exception:
+                data = {}
+        data[req.name or "default"] = req.graph
+        _GRAPH_STORE.write_text(json.dumps(data, indent=2))
+        return {"ok": True, "name": req.name or "default"}
+    except Exception as e:
+        raise HTTPException(500, f"Save failed: {e}")
+
+
+@app.get("/api/open")
+def open_graph(name: str = "default") -> dict:
+    if not _GRAPH_STORE.exists():
+        raise HTTPException(404, "No saved graph")
+    try:
+        data = json.loads(_GRAPH_STORE.read_text())
+    except Exception as e:
+        raise HTTPException(500, f"Read failed: {e}")
+    if name not in data:
+        raise HTTPException(404, f"No graph named {name!r}")
+    return {"graph": data[name], "name": name}
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True}
