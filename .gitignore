@@ -34,7 +34,7 @@ __pycache__/
 *.p12
 
 # ── Dependency lock files (large, not meaningful diffs) ─────────────────────
-package-lock.json
+# package-lock.json is committed so a fresh pull installs identical dependency versions
 yarn.lock
 pnpm-lock.yaml
 
