@@ -7,6 +7,7 @@ as children in the idea graph.
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import sys
 from typing import List, Literal, Optional
@@ -15,9 +16,40 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-# Wire up ai_switch (located two dirs up from this file).
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent.parent))
+# Wire up the AI backend (`ai_switch` + its `claude_code` dependency).
+#
+# For a shippable, self-contained app these are vendored under ``vendor/``
+# (see vendor/ai_switch and vendor/claude_code). We add that directory to
+# ``sys.path`` so ``import ai_switch`` and ``import claude_code`` resolve to
+# the bundled copies. If the vendored copy is absent (e.g. running straight
+# from the original dev checkout) we fall back to the in-repo location two
+# directories up.
+_APP_ROOT = pathlib.Path(__file__).resolve().parent.parent  # ai-idea-graph-0603-12/
+_VENDOR_DIR = _APP_ROOT / "vendor"
+if (_VENDOR_DIR / "ai_switch").is_dir():
+    sys.path.insert(0, str(_VENDOR_DIR))
+else:  # dev-checkout fallback: playground/ai_switch + prototype-v2/base_claude
+    sys.path.insert(0, str(_APP_ROOT.parent))
 from ai_switch import get_base_claude_client  # noqa: E402
+
+
+def _select_ai_mode() -> str:
+    """Pick which AI backend to talk to.
+
+    Resolution order:
+      1. Explicit ``AI_MODE`` env var — ``"apikey"`` (direct Anthropic API),
+         ``"copilot"`` (local copilot-api proxy), or ``"trapi"``.
+      2. Auto: if ``ANTHROPIC_API_KEY`` is set, use direct API-key mode — the
+         simplest path for a fresh clone (no proxy needed).
+      3. Fallback: the copilot-api proxy.
+    """
+    mode = os.environ.get("AI_MODE", "").strip().lower()
+    if mode:
+        return mode
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return "apikey"
+    return "copilot"
+
 
 app = FastAPI(title="AI Idea Explorer")
 
@@ -172,7 +204,7 @@ Rules:
 # ---------------------------------------------------------------------------
 
 async def _collect_text(prompt: str) -> str:
-    client = get_base_claude_client()
+    client = get_base_claude_client(_select_ai_mode())
     chunks: list[str] = []
     async for event in client.query(prompt, max_turns=1):
         # Best-effort extraction across possible event shapes.

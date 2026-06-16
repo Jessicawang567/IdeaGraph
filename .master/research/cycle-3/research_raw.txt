@@ -1,0 +1,85 @@
+## CHECKLIST_ITEMS
+
+### Item: Editable AI-generated nodes
+CRITERION: Users can directly edit the text of AI-generated content units (not only user-authored ones) in place within the canvas.
+SCALE: yes/no
+ANGLES: edit affordance parity between user and AI nodes | preserved provenance after edit
+SOURCE: https://arxiv.org/abs/2305.11483
+QUOTE: "Sensecape is an interactive system designed to support complex information tasks with an LLM by enabling users to manage the complexity of information through multilevel abstraction and switch seamlessly between foraging and sensemaking."
+
+### Item: Re-run / critique on edited AI content
+CRITERION: After a user edits an AI node, the system offers an explicit affordance to re-invoke the model (e.g., critique/regenerate) using the edited text as input.
+SCALE: yes/no
+ANGLES: visibility of re-run trigger only when edits exist | grounding the new call on the edited content
+SOURCE: https://arxiv.org/abs/2510.24469
+QUOTE: "In each iteration, an LLM generator produces a draft conditioned on the retrieved profile, and a critic provides structured feedback that guides the next refinement step."
+
+### Item: Iterative refinement loop in the UI
+CRITERION: The interface supports iterative cycles of generate → user revision → re-generation visible as discrete steps the user controls.
+SCALE: yes/no
+ANGLES: turn-taking explicitness | ability to branch/keep prior versions
+SOURCE: https://arxiv.org/abs/2504.14827
+QUOTE: "LACE, a co-creative system enabling professional artists to leverage generative AI through controlled prompting and iterative refinement within Photoshop."
+
+### Item: Non-linear graphical dialogue structure
+CRITERION: The system represents LLM exchanges as a non-linear node-link graph rather than a linear chat, enabling navigation and re-entry at arbitrary nodes.
+SCALE: yes/no
+ANGLES: graph layout fidelity to conceptual structure | re-engaging the model from any node
+SOURCE: https://arxiv.org/abs/2305.11473
+QUOTE: "Graphologue is an interactive system that converts text-based responses from LLMs into graphical diagrams to facilitate information-seeking and question-answering tasks, and enables graphical, non-linear dialogues between humans and LLMs, facilitating information exploration, organization, and comprehension."
+
+### Item: Heterogeneous granular node types
+CRITERION: The graph supports multiple kinds of granular content units (e.g., user idea, AI question, AI comment, AI idea) as distinguishable first-class nodes.
+SCALE: yes/no
+ANGLES: visual distinction by kind | type-specific interaction actions
+SOURCE: https://arxiv.org/abs/2305.11483
+QUOTE: "Sensecape is an interactive system designed to support complex information tasks with an LLM by enabling users to manage the complexity of information through multilevel abstraction and switch seamlessly between foraging and sensemaking."
+
+### Item: Persistence: save and reopen workspace
+CRITERION: Users can save the current graph state and later reopen it, restoring nodes, content, and structure end-to-end through the UI.
+SCALE: yes/no
+ANGLES: round-trip fidelity of serialized state | discoverability of Save/Open controls
+SOURCE: https://arxiv.org/abs/2405.01501
+QUOTE: "Marco is introduced, a mixed-initiative workspace supporting sensemaking over diverse business document collections that reduces the cognitive costs of extracting and structuring information, allowing users to prioritize comparative synthesis and decision making processes."
+
+### Item: Reliable end-to-end LLM call success
+CRITERION: The primary AI generation action completes successfully from frontend through backend to model and back, without silent or opaque failures.
+SCALE: yes/no
+ANGLES: API key / client configuration correctness | absence of 5xx on baseline action
+SOURCE: https://arxiv.org/abs/2411.06099
+QUOTE: "CoPrompter improves the ability to identify and refine instruction alignment with prompt requirements over traditional methods, helps them understand where and how frequently models fail to follow user's prompt requirements, and helps in clarifying their own requirements, giving them greater control over the response evaluation process."
+
+### Item: Transparent surfacing of LLM/backend errors
+CRITERION: When a model or backend call fails, the UI surfaces an actionable, human-readable error rather than a generic failure or no feedback.
+SCALE: yes/no
+ANGLES: distinguishing auth/config vs. transient errors | guidance for retry or recovery
+SOURCE: https://www.semanticscholar.org/paper/47cc7251e4c37d92f1ffda328db78c5f28cb2027
+QUOTE: "LLM users should be given guidelines on what tasks LLMs can do well and which they cannot, which tasks require further guidance or refinement by the user, and context-specific heuristics."
+
+### Item: User agency over AI contributions
+CRITERION: Users can accept, edit, or discard any AI-generated node, with the AI never taking final-arbiter control over the canvas state.
+SCALE: yes/no
+ANGLES: reversible AI actions | human-final-arbiter pattern
+SOURCE: https://arxiv.org/abs/2511.18182
+QUOTE: "The CIL proposes a disciplined structure for dynamic human-AI collaboration, guiding the strategic integration of diverse AI teammates who function as collaborators while the human remains the final arbiter for ethical alignment and creative integrity."
+
+### Item: Mitigating overtrust in AI-generated nodes
+CRITERION: The UI visually distinguishes AI-generated from user-authored content and indicates uncertainty/provenance to discourage overtrust.
+SCALE: yes/no
+ANGLES: visual provenance markers | provisional state for un-reviewed AI nodes
+SOURCE: https://arxiv.org/abs/2505.21512
+QUOTE: "users - even KG experts - tended to overtrust LinkQ's outputs due to its \"helpful\" visualizations, even when the LLM was incorrect."
+
+### Item: Scaffolding exploration via AI-elicited questions/overviews
+CRITERION: The AI proactively contributes question or overview nodes that scaffold the user's exploration of an unfamiliar idea space (not only responding to direct prompts).
+SCALE: yes/no
+ANGLES: cold-start support | breadth vs. depth coverage of suggestions
+SOURCE: https://arxiv.org/abs/2310.02161
+QUOTE: "Selenite, which leverages Large Language Models as reasoning machines and knowledge retrievers to automatically produce a comprehensive overview of options and criteria to jumpstart users' sensemaking processes."
+
+### Item: Comparing and managing multiple AI alternatives
+CRITERION: When the AI produces alternatives (e.g., from a re-run/critique), the interface lets users view and compare them side-by-side rather than overwriting prior content.
+SCALE: yes/no
+ANGLES: diff/similarity rendering across nodes | non-destructive regeneration
+SOURCE: https://arxiv.org/abs/2401.13726
+QUOTE: "we explore how to present many LLM responses at once. We design five features, which include both pre-existing and novel methods for computing similarities and differences across textual documents, as well as how to render their outputs."

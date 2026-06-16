@@ -1,4 +1,28 @@
+# ---------------------------------------------------------------------------
+# AI Idea Explorer — backend dependencies
+# ---------------------------------------------------------------------------
+# Web API layer
 fastapi>=0.115,<0.120
 uvicorn[standard]>=0.30,<1.0
 pydantic>=2.9,<3
 python-dotenv>=1.0,<2
+
+# Dependencies of the vendored `claude_code` package (vendor/claude_code),
+# which the backend uses via `vendor/ai_switch` to talk to the LLM.
+anthropic>=0.50.0
+httpx>=0.27
+anyio>=4.0
+keyring>=25.0
+filelock>=3.13
+pathspec>=0.12
+pyyaml>=6.0
+typing-extensions>=4.9
+pypdf>=4.0
+Pillow>=10.0
+markdownify>=0.11
+
+# ---------------------------------------------------------------------------
+# Optional: only needed if you switch the AI backend to TRAPI mode
+# (Microsoft Azure AD auth). The default "copilot" mode does NOT need this.
+#   pip install azure-identity>=1.16
+# ---------------------------------------------------------------------------
