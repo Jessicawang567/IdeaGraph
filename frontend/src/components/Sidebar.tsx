@@ -8,7 +8,7 @@ const LEGEND = [
   { Icon: Lightbulb, color: "text-emerald-300", label: "AI idea", desc: "Expand, critique, or branch an alternative." },
 ];
 
-export function Sidebar({ nodeCount }: { nodeCount: number }) {
+export function Sidebar({ nodeCount, saved }: { nodeCount: number; saved: boolean }) {
   return (
     <aside className="hidden md:flex w-72 shrink-0 flex-col gap-5 border-r border-border bg-panel/60 p-5">
       <div className="flex items-center gap-2.5">
@@ -16,15 +16,18 @@ export function Sidebar({ nodeCount }: { nodeCount: number }) {
           <Brain className="h-5 w-5 text-indigo-300" />
         </div>
         <div>
-          <h1 className="text-base font-semibold text-slate-100 leading-tight">Idea Explorer</h1>
-          <p className="text-xs text-muted">AI-assisted thought graph</p>
+          <h1 className="text-base font-semibold text-slate-100 leading-tight">IdeaGraph</h1>
+          <p className="text-xs text-muted">Think in branches, with AI</p>
         </div>
       </div>
 
       <div className="rounded-lg border border-border bg-slate-900/40 p-3">
         <p className="text-[11px] uppercase tracking-wider text-muted mb-1">Graph</p>
         <p className="text-2xl font-semibold text-slate-100 tabular-nums">{nodeCount}</p>
-        <p className="text-xs text-muted">nodes in your map</p>
+        <p className="text-xs text-muted">{nodeCount === 1 ? "card" : "cards"}</p>
+        <p className={`text-xs mt-1 ${saved ? "text-emerald-300" : "text-red-300"}`}>
+          {saved ? "Saved in this browser" : "Not saved: this browser's storage is full or blocked. Download a copy."}
+        </p>
       </div>
 
       <div>
@@ -45,9 +48,9 @@ export function Sidebar({ nodeCount }: { nodeCount: number }) {
       <div className="mt-auto text-[11px] text-muted leading-relaxed">
         <p className="font-medium text-slate-300 mb-1">Tips</p>
         <ul className="space-y-1 list-disc pl-4">
-          <li>Drag nodes to rearrange.</li>
-          <li>Scroll to zoom, drag empty space to pan.</li>
-          <li>Use the toolbar to add a fresh root idea.</li>
+          <li>Drag cards to rearrange them.</li>
+          <li>Scroll to move around. Pinch or Ctrl+scroll to zoom.</li>
+          <li>Ctrl+Z undoes any change to your graph.</li>
         </ul>
       </div>
     </aside>

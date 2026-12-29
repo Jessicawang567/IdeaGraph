@@ -1,47 +1,18 @@
 #!/usr/bin/env bash
+# Sets up and starts both halves of IdeaGraph. Ctrl+C stops them.
 set -euo pipefail
+cd "$(dirname "$0")"
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
-cd "$ROOT"
-
-echo "[run.sh] project root: $ROOT"
-
-# --- Backend setup ---
-echo "[run.sh] setting up backend venv..."
-if [ ! -d "$ROOT/.venv" ]; then
-  python3 -m venv "$ROOT/.venv"
+if [ ! -d backend/.venv ]; then
+  python3 -m venv backend/.venv 2>/dev/null || python -m venv backend/.venv
 fi
-# shellcheck disable=SC1091
-source "$ROOT/.venv/bin/activate"
+PY="$PWD/backend/.venv/bin/python"
+[ -x "$PY" ] || PY="$PWD/backend/.venv/Scripts/python.exe" # Windows
 
-echo "[run.sh] installing backend requirements..."
-pip install --quiet --upgrade pip
-pip install --quiet -r "$ROOT/backend/requirements.txt"
+"$PY" -m pip install --quiet -r backend/requirements-dev.txt
+[ -d frontend/node_modules ] || (cd frontend && npm install)
 
-echo "[run.sh] starting backend..."
-cd "$ROOT/backend"
-python3 main.py &
-BACKEND_PID=$!
-cd "$ROOT"
-echo "[run.sh] backend PID: $BACKEND_PID"
-
-# --- Frontend setup ---
-if [ ! -d "$ROOT/frontend/node_modules" ]; then
-  echo "[run.sh] installing frontend dependencies..."
-  (cd "$ROOT/frontend" && npm install)
-fi
-
-echo "[run.sh] starting frontend..."
-cd "$ROOT/frontend"
-if npm run | grep -qE '^  dev$'; then
-  npm run dev &
-else
-  npm start &
-fi
-FRONTEND_PID=$!
-cd "$ROOT"
-echo "[run.sh] frontend PID: $FRONTEND_PID"
-
-trap 'echo "[run.sh] shutting down..."; kill $BACKEND_PID $FRONTEND_PID 2>/dev/null || true' INT TERM EXIT
-
+trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+(cd backend && exec "$PY" -m uvicorn main:app --port 8000) &
+(cd frontend && exec npm run dev) &
 wait
