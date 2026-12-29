@@ -2,6 +2,8 @@
 
 Turn one rough idea into a map of questions, comments and new ideas, with AI helping you branch out.
 
+**[Try it live → jessicawang567-ideagraph.onrender.com](https://jessicawang567-ideagraph.onrender.com)**
+
 ![An idea about a bike library branching into a question, ideas and a comment](docs/screenshots/map.jpg)
 
 ## What it does
@@ -59,7 +61,7 @@ Claude Code agents wrote most of this version. I set the goals and limits, tried
 
 ## Hosting
 
-`render.yaml` sets up both halves on Render's free plan. The page is always on. The server for live AI sleeps when nobody uses it, so the first live reply can take about a minute.
+`render.yaml` sets up both halves on Render's free plan. The page is always on. The server for live AI sleeps when nobody uses it, so the first live reply can take about a minute. After a merge, choose Manual Deploy on Render to update the site.
 
 ## Built with
 
