@@ -1,47 +1,39 @@
 import type { ActionKind, NodeKind } from "./types";
 
-export interface Ancestor { kind: NodeKind; text: string }
+export interface ContextCard { kind: NodeKind; text: string }
 
 export interface GeneratedChild { kind: NodeKind; text: string }
 
-export async function generateChildren(payload: {
-  action: ActionKind;
-  node_kind: NodeKind;
-  node_text: string;
-  ancestors: Ancestor[];
-  root_topic?: string;
-}): Promise<GeneratedChild[]> {
-  const res = await fetch("/api/generate", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    throw new Error(`AI request failed (${res.status}): ${detail || res.statusText}`);
+const BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/+$/, "");
+
+/** Ask Claude for new cards. The key is sent with this one request and not kept. */
+export async function generateChildren(
+  payload: {
+    action: ActionKind;
+    node_kind: NodeKind;
+    node_text: string;
+    ancestors: ContextCard[];
+    descendants: ContextCard[];
+    root_topic?: string;
+  },
+  apiKey: string
+): Promise<GeneratedChild[]> {
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}/api/generate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Claude-Key": apiKey },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new Error("Couldn't reach the server. Check your connection and try again.");
   }
-  const json = await res.json();
+  const json = await res.json().catch(() => null);
+  if (!res.ok) {
+    if (typeof json?.detail === "string") throw new Error(json.detail);
+    if (res.status === 422) throw new Error("That's too long to send. Shorten the card or its branch.");
+    throw new Error("The server isn't responding. Try again in a minute.");
+  }
+  if (!Array.isArray(json?.children)) throw new Error("The server sent an unexpected reply.");
   return json.children as GeneratedChild[];
-}
-
-export async function saveGraph(nodes: unknown, name = "default"): Promise<void> {
-  const res = await fetch("/api/save", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ graph: { nodes }, name }),
-  });
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    throw new Error(`Save failed (${res.status}): ${detail || res.statusText}`);
-  }
-}
-
-export async function openGraph(name = "default"): Promise<unknown> {
-  const res = await fetch(`/api/open?name=${encodeURIComponent(name)}`);
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    throw new Error(`Open failed (${res.status}): ${detail || res.statusText}`);
-  }
-  const json = await res.json();
-  return json.graph?.nodes ?? [];
 }

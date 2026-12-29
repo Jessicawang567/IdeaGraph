@@ -3,249 +3,271 @@ import ReactFlow, {
   Background,
   Controls,
   MiniMap,
+  ReactFlowProvider,
   type Edge,
   type Node,
   type NodeChange,
-  type EdgeChange,
-  applyNodeChanges,
-  applyEdgeChanges,
   MarkerType,
+  useReactFlow,
 } from "reactflow";
 
 import { IdeaNode } from "@/components/IdeaNode";
+import { KeyDialog } from "@/components/KeyDialog";
 import { Sidebar } from "@/components/Sidebar";
 import { Toolbar } from "@/components/Toolbar";
 import { EmptyState } from "@/components/EmptyState";
 import { ToastProvider, useToast } from "@/components/Toast";
-import { generateChildren, saveGraph, openGraph } from "@/lib/api";
-import type { ActionKind, IdeaNodeData, NodeKind } from "@/lib/types";
+import { generateChildren } from "@/lib/api";
+import { demoChildren } from "@/lib/demo";
+import { CARD_WIDTH, ancestorsOf, branchInfo, descendantsOf, makeRoom, placeChildren, removeBranch, tidy } from "@/lib/graph";
+import { KEY, downloadGraph, loadSaved, parseGraph, saveLocal } from "@/lib/storage";
+import type { ActionKind, Graph, IdeaNodeData, NodeAction, RawNode } from "@/lib/types";
+import { useHistory } from "@/lib/useHistory";
 import { uid } from "@/lib/utils";
 
 const nodeTypes = { idea: IdeaNode };
 
-interface RawNode {
-  id: string;
-  parentId: string | null;
-  kind: NodeKind;
-  text: string;
-  x: number;
-  y: number;
-  loading?: boolean;
-  collapsed?: boolean;
-  summary?: string;
-  edited?: boolean;
+function makeSeed(): Graph {
+  return {
+    topic: "Designing tools that make people smarter",
+    nodes: [
+      {
+        id: uid("root"),
+        parentId: null,
+        kind: "user",
+        text: "What if AI didn't just answer — it helped me think in branches?",
+        x: 480,
+        y: 80,
+      },
+    ],
+  };
 }
 
-const SEED_TOPIC = "Designing tools that make people smarter";
-const SEED_TEXT = "What if AI didn't just answer — it helped me think in branches?";
+const updateNode = (g: Graph, id: string, change: Partial<RawNode>): Graph => ({
+  ...g,
+  nodes: g.nodes.map((n) => (n.id === id ? { ...n, ...change } : n)),
+});
 
-function makeSeed(): RawNode[] {
-  return [
-    {
-      id: uid("root"),
-      parentId: null,
-      kind: "user",
-      text: SEED_TEXT,
-      x: 480,
-      y: 80,
-    },
-  ];
-}
-
-function childPosition(parent: RawNode, index: number, siblingCount: number): { x: number; y: number } {
-  const spread = 320;
-  const offset = (index - (siblingCount - 1) / 2) * spread;
-  return { x: parent.x + offset, y: parent.y + 240 };
-}
+const context = (nodes: RawNode[]) => nodes.map(({ kind, text }) => ({ kind, text }));
 
 function InnerApp() {
   const toast = useToast();
-  const [raw, setRaw] = React.useState<RawNode[]>(() => makeSeed());
-  const [topic, setTopic] = React.useState(SEED_TOPIC);
+  const flow = useReactFlow();
+  const { value: graph, change, undo, redo, canUndo, canRedo } = useHistory<Graph>(
+    () => loadSaved() ?? makeSeed()
+  );
+  const { nodes: raw, topic } = graph;
+  const [loading, setLoading] = React.useState<ReadonlySet<string>>(new Set());
+  const [selected, setSelected] = React.useState<ReadonlySet<string>>(new Set());
+  const [saved, setSaved] = React.useState(true);
+  const drafts = React.useRef(new Map<string, string>());
+  // The visitor's key lives only here, in memory. Never save it.
+  const [apiKey, setApiKey] = React.useState("");
+  const [keyOpen, setKeyOpen] = React.useState(false);
 
-  // ancestors helper
-  const ancestorsOf = React.useCallback(
-    (id: string): RawNode[] => {
-      const map = new Map(raw.map((n) => [n.id, n]));
-      const chain: RawNode[] = [];
-      let cur = map.get(id);
-      while (cur && cur.parentId) {
-        const p = map.get(cur.parentId);
-        if (!p) break;
-        chain.unshift(p);
-        cur = p;
-      }
-      return chain;
+  // The latest values, for work that finishes after a wait.
+  const latest = React.useRef({ graph, loading });
+  latest.current = { graph, loading };
+
+  // Card heights as drawn on screen.
+  const heights = React.useRef(new Map<string, number>());
+
+  // Autosave shortly after each change, and when the page closes.
+  // Only changes made in this tab are written, so an idle tab can't undo another's work.
+  const stored = React.useRef(graph);
+  React.useEffect(() => {
+    if (graph === stored.current) return;
+    const t = setTimeout(() => {
+      const ok = saveLocal(graph);
+      if (ok) stored.current = graph;
+      setSaved(ok);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [graph]);
+  React.useEffect(() => {
+    if (!saved) toast.error("Your changes aren't being saved: this browser's storage is full or blocked. Download a copy.");
+  }, [saved, toast]);
+  React.useEffect(() => {
+    const save = () => {
+      const g = latest.current.graph;
+      if (g !== stored.current && saveLocal(g)) stored.current = g;
+    };
+    // Another tab saved: show its version here. Undo brings this tab's back.
+    const sync = (e: StorageEvent) => {
+      if (e.key !== KEY || !e.newValue) return;
+      const other = loadSaved();
+      if (!other) return;
+      stored.current = other;
+      change(() => other, "other-tab");
+    };
+    window.addEventListener("pagehide", save);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("pagehide", save);
+      window.removeEventListener("storage", sync);
+    };
+  }, [change]);
+
+  // A message's Undo button only fits until the next change, then it goes away.
+  const newUndoMessage = React.useRef(false);
+  React.useEffect(() => {
+    if (newUndoMessage.current) newUndoMessage.current = false;
+    else toast.dropAction();
+  }, [graph, toast]);
+  const offerUndo = React.useCallback(
+    (text: string) => {
+      newUndoMessage.current = true;
+      toast.info(text, { label: "Undo", run: undo });
     },
-    [raw]
+    [toast, undo]
+  );
+
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      if ((e.target as HTMLElement).closest?.("input, textarea, dialog")) return;
+      const k = e.key.toLowerCase();
+      if (k !== "z" && k !== "y") return;
+      e.preventDefault();
+      if (k === "y" || e.shiftKey) redo();
+      else undo();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [undo, redo]);
+
+  /** Bring cards into view, once the new ones have been drawn and measured. */
+  const showCards = React.useCallback(
+    (ids?: string[]) => {
+      let tries = 0;
+      const show = () => {
+        const all = latest.current.graph.nodes;
+        const { hidden } = branchInfo(all);
+        const wanted = (ids ?? all.map((n) => n.id)).filter((id) => !hidden.has(id));
+        const drawn = wanted.filter((id) => flow.getNode(id)?.width);
+        if (drawn.length < wanted.length && tries++ < 60) {
+          setTimeout(show, 50);
+          return;
+        }
+        flow.fitView({ nodes: drawn.map((id) => ({ id })), padding: 0.2, maxZoom: 1, duration: 300 });
+      };
+      setTimeout(show, 50);
+    },
+    [flow]
   );
 
   const handleAction = React.useCallback(
-    async (action: ActionKind | "user-expand" | "summarize-subtree", nodeId: string) => {
-      const node = raw.find((n) => n.id === nodeId);
-      if (!node) return;
-      const siblings = raw.filter((n) => n.parentId === nodeId);
+    async (action: NodeAction, nodeId: string) => {
+      const { graph: g, loading: busy } = latest.current;
+      const node = g.nodes.find((n) => n.id === nodeId);
+      if (!node || busy.has(nodeId)) return;
+
+      const addCards = (cards: Omit<RawNode, "x" | "y" | "parentId">[]) => {
+        change((cur) => {
+          const added = placeChildren(cur.nodes, nodeId, cards, heights.current);
+          if (added.length === 0) return cur;
+          // Open a collapsed branch so the new cards can be seen.
+          const opened = updateNode(cur, nodeId, {
+            collapsed: undefined,
+            ...(action === "critique" && { edited: undefined }),
+          });
+          return { ...opened, nodes: [...opened.nodes, ...added] };
+        });
+        showCards([nodeId, ...cards.map((c) => c.id)]);
+      };
 
       if (action === "user-expand") {
-        const newNode: RawNode = {
-          id: uid("user"),
-          parentId: nodeId,
-          kind: "user",
-          text: "",
-          ...childPosition(node, siblings.length, siblings.length + 1),
-        };
-        setRaw((prev) => [...prev, newNode]);
+        addCards([{ id: uid("user"), kind: "user", text: "" }]);
+        return;
+      }
+      if (!node.text.trim()) {
+        toast.error("Write something on the card first.");
         return;
       }
 
-      if (action === "summarize-subtree") {
-        // Gather descendants' text as "ancestors" context for the summarize prompt.
-        const childrenOf = new Map<string, RawNode[]>();
-        raw.forEach((n) => {
-          if (n.parentId) {
-            const arr = childrenOf.get(n.parentId) ?? [];
-            arr.push(n);
-            childrenOf.set(n.parentId, arr);
-          }
-        });
-        const descendants: RawNode[] = [];
-        const stack = [...(childrenOf.get(nodeId) ?? [])];
-        while (stack.length) {
-          const cur = stack.pop()!;
-          descendants.push(cur);
-          (childrenOf.get(cur.id) ?? []).forEach((c) => stack.push(c));
-        }
-        if (descendants.length === 0) {
-          toast.error("Nothing to summarize — this node has no children.");
-          return;
-        }
-        setRaw((prev) => prev.map((n) => (n.id === nodeId ? { ...n, loading: true } : n)));
-        try {
-          const ancestorsCtx = descendants.map((d) => ({ kind: d.kind, text: d.text }));
-          const children = await generateChildren({
-            action: "summarize",
-            node_kind: node.kind,
-            node_text: node.text,
-            ancestors: ancestorsCtx,
-            root_topic: topic || undefined,
-          });
-          const summaryText = children[0]?.text ?? "";
-          setRaw((prev) =>
-            prev.map((n) =>
-              n.id === nodeId
-                ? { ...n, loading: false, summary: summaryText, collapsed: true }
-                : n
-            )
-          );
-        } catch (e: any) {
-          toast.error(e?.message ?? "Summarize failed");
-          setRaw((prev) => prev.map((n) => (n.id === nodeId ? { ...n, loading: false } : n)));
-        }
+      const summarizing = action === "summarize-subtree";
+      const aiAction: ActionKind = summarizing ? "summarize" : action;
+      const branch = summarizing ? descendantsOf(g.nodes, nodeId).filter((n) => n.text.trim()) : [];
+      if (summarizing && branch.length === 0) {
+        toast.error("There's nothing written in this branch to summarize yet.");
         return;
       }
 
-      // AI action
-      setRaw((prev) => prev.map((n) => (n.id === nodeId ? { ...n, loading: true } : n)));
+      const sample = !apiKey;
+      setLoading((cur) => new Set(cur).add(nodeId));
       try {
-        const ancestors = ancestorsOf(nodeId).map((a) => ({ kind: a.kind, text: a.text }));
-        const children = await generateChildren({
-          action,
-          node_kind: node.kind,
-          node_text: node.text,
-          ancestors,
-          root_topic: topic || undefined,
+        const children = sample
+          ? demoChildren(aiAction, g.nodes.map((n) => n.text), branch)
+          : await generateChildren(
+              {
+                action: aiAction,
+                node_kind: node.kind,
+                node_text: node.text,
+                ancestors: context(ancestorsOf(g.nodes, nodeId).filter((n) => n.text.trim())),
+                descendants: context(branch),
+                root_topic: topic || undefined,
+              },
+              apiKey
+            );
+        if (!latest.current.graph.nodes.some((n) => n.id === nodeId)) {
+          toast.info("The card was removed, so its new cards weren't added.");
+        } else if (summarizing) {
+          change((cur) => {
+            const next = updateNode(cur, nodeId, {
+              summary: children[0].text,
+              summarySample: sample || undefined,
+              collapsed: true,
+            });
+            return { ...next, nodes: makeRoom(next.nodes, nodeId, heights.current) };
+          });
+        } else {
+          addCards(children.map((c) => ({ id: uid(c.kind), ...c, ...(sample && { sample: true }) })));
+        }
+      } catch (e) {
+        toast.error(e instanceof Error ? e.message : "Something went wrong. Try again.");
+      } finally {
+        setLoading((cur) => {
+          const next = new Set(cur);
+          next.delete(nodeId);
+          return next;
         });
-        setRaw((prev) => {
-          const existingChildCount = prev.filter((n) => n.parentId === nodeId).length;
-          const additions: RawNode[] = children.map((c, i) => ({
-            id: uid(c.kind),
-            parentId: nodeId,
-            kind: c.kind,
-            text: c.text,
-            ...childPosition(node, existingChildCount + i, existingChildCount + children.length),
-          }));
-          return prev
-            .map((n) => (n.id === nodeId ? { ...n, loading: false, edited: false } : n))
-            .concat(additions);
-        });
-      } catch (e: any) {
-        toast.error(e?.message ?? "Something went wrong");
-        setRaw((prev) => prev.map((n) => (n.id === nodeId ? { ...n, loading: false } : n)));
       }
     },
-    [raw, topic, ancestorsOf, toast]
+    [topic, apiKey, change, toast, showCards]
   );
 
-  const handleToggleCollapse = React.useCallback((id: string) => {
-    setRaw((prev) => prev.map((n) => (n.id === id ? { ...n, collapsed: !n.collapsed } : n)));
-  }, []);
+  const handleToggleCollapse = React.useCallback(
+    (id: string) =>
+      change((cur) => ({
+        ...cur,
+        nodes: cur.nodes.map((n) => (n.id === id ? { ...n, collapsed: n.collapsed ? undefined : true } : n)),
+      })),
+    [change]
+  );
 
-  const handleEdit = React.useCallback((id: string, text: string) => {
-    setRaw((prev) =>
-      prev.map((n) =>
-        n.id === id ? { ...n, text, edited: n.kind !== "user" ? true : n.edited } : n
-      )
-    );
-  }, []);
+  const handleEdit = React.useCallback(
+    (id: string, text: string) =>
+      change((cur) => {
+        const n = cur.nodes.find((x) => x.id === id);
+        if (!n || n.text === text) return cur;
+        const next = updateNode(cur, id, { text, edited: n.kind !== "user" || undefined });
+        return { ...next, nodes: makeRoom(next.nodes, id, heights.current) };
+      }),
+    [change]
+  );
 
-  const handleDelete = React.useCallback((id: string) => {
-    setRaw((prev) => {
-      // remove node + descendants
-      const childrenOf = new Map<string, string[]>();
-      prev.forEach((n) => {
-        if (n.parentId) {
-          const arr = childrenOf.get(n.parentId) ?? [];
-          arr.push(n.id);
-          childrenOf.set(n.parentId, arr);
-        }
-      });
-      const toRemove = new Set<string>();
-      const stack = [id];
-      while (stack.length) {
-        const cur = stack.pop()!;
-        toRemove.add(cur);
-        (childrenOf.get(cur) ?? []).forEach((c) => stack.push(c));
-      }
-      return prev.filter((n) => !toRemove.has(n.id));
-    });
-  }, []);
+  const handleDelete = React.useCallback(
+    (id: string) => {
+      const count = descendantsOf(latest.current.graph.nodes, id).length + 1;
+      change((cur) => ({ ...cur, nodes: removeBranch(cur.nodes, id) }));
+      offerUndo(count === 1 ? "Card deleted." : `${count} cards deleted.`);
+    },
+    [change, offerUndo]
+  );
 
-  // Build child index + collapsed-hidden set
-  const { hidden, descendantCounts } = React.useMemo(() => {
-    const childrenOf = new Map<string, string[]>();
-    raw.forEach((n) => {
-      if (n.parentId) {
-        const arr = childrenOf.get(n.parentId) ?? [];
-        arr.push(n.id);
-        childrenOf.set(n.parentId, arr);
-      }
-    });
-    const counts = new Map<string, number>();
-    // descendant count (post-order)
-    const countOf = (id: string): number => {
-      if (counts.has(id)) return counts.get(id)!;
-      const kids = childrenOf.get(id) ?? [];
-      let total = kids.length;
-      for (const k of kids) total += countOf(k);
-      counts.set(id, total);
-      return total;
-    };
-    raw.forEach((n) => countOf(n.id));
+  // Which cards are inside a collapsed branch, and how many are below each card
+  const { hidden, counts } = React.useMemo(() => branchInfo(raw), [raw]);
 
-    const hiddenSet = new Set<string>();
-    raw.forEach((n) => {
-      if (!n.collapsed) return;
-      const stack = [...(childrenOf.get(n.id) ?? [])];
-      while (stack.length) {
-        const cur = stack.pop()!;
-        hiddenSet.add(cur);
-        (childrenOf.get(cur) ?? []).forEach((c) => stack.push(c));
-      }
-    });
-    return { hidden: hiddenSet, descendantCounts: counts };
-  }, [raw]);
-
-  // Build RF nodes/edges
   const nodes = React.useMemo<Node<IdeaNodeData>[]>(
     () =>
       raw
@@ -254,115 +276,148 @@ function InnerApp() {
           id: n.id,
           type: "idea",
           position: { x: n.x, y: n.y },
+          // Without a known size, React Flow hides the card until it measures it again.
+          ...(heights.current.has(n.id) && { width: CARD_WIDTH, height: heights.current.get(n.id) }),
+          selected: selected.has(n.id),
           data: {
             kind: n.kind,
             text: n.text,
-            loading: n.loading,
+            loading: loading.has(n.id),
             collapsed: n.collapsed,
-            descendantCount: descendantCounts.get(n.id) ?? 0,
+            descendantCount: counts.get(n.id) ?? 0,
             summary: n.summary,
+            summarySample: n.summarySample,
             edited: n.edited,
+            sample: n.sample,
+            drafts: drafts.current,
             onAction: handleAction,
             onEdit: handleEdit,
             onDelete: handleDelete,
             onToggleCollapse: handleToggleCollapse,
           },
         })),
-    [raw, hidden, descendantCounts, handleAction, handleEdit, handleDelete, handleToggleCollapse]
+    [raw, hidden, counts, loading, selected, handleAction, handleEdit, handleDelete, handleToggleCollapse]
   );
 
   const edges = React.useMemo<Edge[]>(
     () =>
       raw
-        .filter((n) => n.parentId && !hidden.has(n.id) && !hidden.has(n.parentId!))
+        .filter((n) => n.parentId && !hidden.has(n.id))
         .map((n) => ({
           id: `${n.parentId}->${n.id}`,
           source: n.parentId!,
           target: n.id,
           type: "smoothstep",
-          animated: !!n.loading,
           markerEnd: { type: MarkerType.ArrowClosed, color: "#475569" },
         })),
     [raw, hidden]
   );
 
-  const onNodesChange = React.useCallback((changes: NodeChange[]) => {
-    setRaw((prev) => {
-      const next = applyNodeChanges(
-        changes,
-        prev.map((n) => ({ id: n.id, position: { x: n.x, y: n.y }, data: {}, type: "idea" })) as Node[]
-      );
-      const posById = new Map(next.map((n) => [n.id, n.position]));
-      return prev.map((n) => {
-        const p = posById.get(n.id);
-        return p ? { ...n, x: p.x, y: p.y } : n;
-      });
-    });
-  }, []);
-
-  const onEdgesChange = React.useCallback((_: EdgeChange[]) => {
-    // edges are derived; no-op
-  }, []);
+  // One drag is one undo step, however many moves it takes.
+  const drag = React.useRef("");
+  const onNodesChange = React.useCallback(
+    (changes: NodeChange[]) => {
+      const moved = new Map<string, { x: number; y: number }>();
+      const picked: [string, boolean][] = [];
+      for (const c of changes) {
+        if (c.type === "position" && c.position) moved.set(c.id, c.position);
+        if (c.type === "dimensions" && c.dimensions) heights.current.set(c.id, c.dimensions.height);
+        if (c.type === "select") picked.push([c.id, c.selected]);
+      }
+      if (moved.size > 0) {
+        change(
+          (cur) => ({ ...cur, nodes: cur.nodes.map((n) => ({ ...n, ...moved.get(n.id) })) }),
+          // Arrow keys move cards too: a run of presses is one step.
+          drag.current || `keys:${[...moved.keys()].join()}`
+        );
+      }
+      if (picked.length > 0) {
+        setSelected((cur) => {
+          const next = new Set(cur);
+          picked.forEach(([id, on]) => (on ? next.add(id) : next.delete(id)));
+          return next;
+        });
+      }
+    },
+    [change]
+  );
 
   const addRoot = React.useCallback(() => {
-    const roots = raw.filter((n) => !n.parentId);
-    const x = roots.length ? Math.max(...roots.map((r) => r.x)) + 360 : 480;
-    setRaw((prev) => [
-      ...prev,
-      { id: uid("root"), parentId: null, kind: "user", text: "", x, y: 80 },
-    ]);
-  }, [raw]);
+    const id = uid("root");
+    change((cur) => {
+      const right = cur.nodes.length ? Math.max(...cur.nodes.map((n) => n.x)) + CARD_WIDTH + 80 : 480;
+      const roots = cur.nodes.filter((n) => !n.parentId);
+      const y = roots.length ? Math.min(...roots.map((n) => n.y)) : 80;
+      return { ...cur, nodes: [...cur.nodes, { id, parentId: null, kind: "user", text: "", x: right, y }] };
+    });
+    showCards([id]);
+  }, [change, showCards]);
 
   const reset = React.useCallback(() => {
-    setRaw(makeSeed());
-    setTopic(SEED_TOPIC);
-  }, []);
+    change(makeSeed);
+    offerUndo("Started over.");
+    showCards();
+  }, [change, offerUndo, showCards]);
 
-  const handleSave = React.useCallback(async () => {
-    try {
-      await saveGraph(raw);
-    } catch (e: any) {
-      toast.error(e?.message ?? "Save failed");
-    }
-  }, [raw, toast]);
-
-  const handleOpen = React.useCallback(async () => {
-    try {
-      const nodes = (await openGraph()) as RawNode[];
-      if (!Array.isArray(nodes) || nodes.length === 0) {
-        toast.error("No saved graph found");
+  const openFile = React.useCallback(
+    async (file: File) => {
+      const opened = await file.text().then(JSON.parse).then(parseGraph).catch(() => null);
+      if (!opened) {
+        toast.error("That file isn't an IdeaGraph file.");
         return;
       }
-      setRaw(nodes.map((n) => ({ ...n, loading: false })));
-    } catch (e: any) {
-      toast.error(e?.message ?? "Open failed");
-    }
-  }, [toast]);
+      change(() => opened);
+      offerUndo(`Opened ${file.name}.`);
+      showCards();
+    },
+    [change, toast, offerUndo, showCards]
+  );
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden">
-      <Sidebar nodeCount={raw.length} />
+    <div className="flex h-dvh w-full overflow-hidden">
+      <Sidebar nodeCount={raw.length} saved={saved} />
       <div className="flex-1 flex flex-col min-w-0">
-        <Toolbar onAddRoot={addRoot} onReset={reset} topic={topic} onTopicChange={setTopic} onSave={handleSave} onOpen={handleOpen} />
+        <Toolbar
+          topic={topic}
+          live={!!apiKey}
+          canUndo={canUndo}
+          canRedo={canRedo}
+          onTopicChange={(t) => change((cur) => ({ ...cur, topic: t }), "topic")}
+          onAddRoot={addRoot}
+          onReset={reset}
+          onUndo={undo}
+          onRedo={redo}
+          onTidy={() => {
+            change((cur) => ({ ...cur, nodes: tidy(cur.nodes, heights.current) }));
+            showCards();
+          }}
+          onDownload={() => downloadGraph(graph)}
+          onOpenFile={openFile}
+          onKey={() => setKeyOpen(true)}
+        />
         <div className="relative flex-1 min-h-0">
           <ReactFlow
             nodes={nodes}
             edges={edges}
             onNodesChange={onNodesChange}
-            onEdgesChange={onEdgesChange}
+            onNodeDragStart={() => (drag.current = uid("drag"))}
+            onNodeDragStop={() => (drag.current = "")}
+            onSelectionDragStart={() => (drag.current = uid("drag"))}
+            onSelectionDragStop={() => (drag.current = "")}
             nodeTypes={nodeTypes}
+            nodesConnectable={false}
+            deleteKeyCode={null}
             fitView
             fitViewOptions={{ padding: 0.3, maxZoom: 1 }}
             minZoom={0.1}
             maxZoom={2}
             panOnScroll
-            zoomOnScroll
             zoomOnPinch
-            proOptions={{ hideAttribution: false }}
           >
             <Background gap={24} size={1} color="#1f2632" />
             <Controls showInteractive={false} />
             <MiniMap
+              className="hidden sm:block"
               pannable
               zoomable
               maskColor="rgba(15,23,42,0.6)"
@@ -382,6 +437,20 @@ function InnerApp() {
           {raw.length === 0 && <EmptyState onSeed={addRoot} />}
         </div>
       </div>
+      {keyOpen && (
+        <KeyDialog
+          live={!!apiKey}
+          onUse={(key) => {
+            setApiKey(key);
+            setKeyOpen(false);
+          }}
+          onDemo={() => {
+            setApiKey("");
+            setKeyOpen(false);
+          }}
+          onClose={() => setKeyOpen(false)}
+        />
+      )}
     </div>
   );
 }
@@ -389,7 +458,9 @@ function InnerApp() {
 export default function App() {
   return (
     <ToastProvider>
-      <InnerApp />
+      <ReactFlowProvider>
+        <InnerApp />
+      </ReactFlowProvider>
     </ToastProvider>
   );
 }

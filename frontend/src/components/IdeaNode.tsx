@@ -22,7 +22,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { Button } from "./Button";
-import type { ActionKind, IdeaNodeData, NodeKind } from "@/lib/types";
+import type { IdeaNodeData, NodeAction, NodeKind } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const KIND_META: Record<NodeKind, { label: string; Icon: React.ElementType; accent: string; ring: string; chip: string }> = {
@@ -57,7 +57,7 @@ const KIND_META: Record<NodeKind, { label: string; Icon: React.ElementType; acce
 };
 
 interface ActionDef {
-  action: ActionKind | "user-expand";
+  action: NodeAction;
   label: string;
   Icon: React.ElementType;
   variant?: "primary" | "secondary" | "ghost";
@@ -94,8 +94,8 @@ function actionsFor(kind: NodeKind): ActionDef[] {
 
 export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
   const meta = KIND_META[data.kind];
-  const [editing, setEditing] = React.useState(false);
-  const [draft, setDraft] = React.useState(data.text);
+  const [editing, setEditing] = React.useState(() => data.drafts.has(id));
+  const [draft, setDraft] = React.useState(() => data.drafts.get(id) ?? data.text);
 
   React.useEffect(() => {
     if (!editing) setDraft(data.text);
@@ -117,7 +117,7 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
         <div className="flex items-center justify-between mb-2">
           <span className={cn("inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide", meta.chip)}>
             <meta.Icon className="h-3 w-3" />
-            {meta.label}
+            {data.sample ? meta.label.replace("AI", "Sample") : meta.label}
           </span>
           <div className="flex items-center gap-0.5">
             {(data.descendantCount ?? 0) > 0 && (
@@ -131,12 +131,12 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
                 <span className="text-[10px] tabular-nums">{data.descendantCount}</span>
               </button>
             )}
-            {(data.descendantCount ?? 0) > 0 && (
+            {(data.descendantCount ?? 0) > 0 && !data.loading && (
               <button
                 onClick={() => data.onAction("summarize-subtree", id)}
                 className="p-1 rounded text-slate-400 hover:text-indigo-200 hover:bg-indigo-500/10"
-                aria-label="Summarize subtree"
-                title="Replace subtree with AI summary"
+                aria-label="Summarize this branch"
+                title="Summarize and collapse this branch"
               >
                 <Layers className="h-3.5 w-3.5" />
               </button>
@@ -164,13 +164,18 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
           <div className="space-y-2">
             <textarea
               autoFocus
+              maxLength={5000}
+              aria-label="Card text"
               value={draft}
-              onChange={(e) => setDraft(e.target.value)}
+              onChange={(e) => {
+                setDraft(e.target.value);
+                data.drafts.set(id, e.target.value);
+              }}
               rows={3}
-              className="w-full resize-none rounded-md border border-slate-700 bg-slate-900/80 px-2 py-1.5 text-sm text-slate-100 focus:outline-none focus:ring-1 focus:ring-indigo-400 nodrag"
+              className="w-full resize-none rounded-md border border-slate-700 bg-slate-900/80 px-2 py-1.5 text-sm text-slate-100 focus:outline-none focus:ring-1 focus:ring-indigo-400 nodrag nowheel"
             />
             <div className="flex gap-1 justify-end">
-              <Button size="sm" variant="ghost" onClick={() => { setEditing(false); setDraft(data.text); }}>
+              <Button size="sm" variant="ghost" onClick={() => { data.drafts.delete(id); setEditing(false); setDraft(data.text); }}>
                 <X className="h-3 w-3" /> Cancel
               </Button>
               <Button
@@ -179,6 +184,7 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
                 onClick={() => {
                   const t = draft.trim();
                   if (t) data.onEdit(id, t);
+                  data.drafts.delete(id);
                   setEditing(false);
                 }}
               >
@@ -187,7 +193,7 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
             </div>
           </div>
         ) : (
-          <p className="text-sm text-slate-100 whitespace-pre-wrap leading-relaxed">
+          <p className="text-sm text-slate-100 whitespace-pre-wrap break-words leading-relaxed">
             {data.text || <span className="text-muted italic">Empty — click edit to write</span>}
           </p>
         )}
@@ -195,9 +201,9 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
         {data.summary && !editing && (
           <div className="mt-2 rounded-md border border-indigo-400/30 bg-indigo-500/5 px-2 py-1.5">
             <p className="text-[10px] uppercase tracking-wider text-indigo-300 mb-0.5 flex items-center gap-1">
-              <Layers className="h-3 w-3" /> AI summary of subtree
+              <Layers className="h-3 w-3" /> {data.summarySample ? "Sample summary" : "AI summary of this branch"}
             </p>
-            <p className="text-xs text-indigo-100 leading-snug whitespace-pre-wrap">{data.summary}</p>
+            <p className="text-xs text-indigo-100 leading-snug whitespace-pre-wrap break-words">{data.summary}</p>
           </div>
         )}
 
@@ -216,10 +222,10 @@ export function IdeaNode({ id, data, selected }: NodeProps<IdeaNodeData>) {
                 variant="primary"
                 onClick={() => data.onAction("critique", id)}
                 className="nodrag"
-                title="Re-run AI critique on your edited text"
+                title="Get a critique of your edited text"
               >
                 <RefreshCw className="h-3 w-3" />
-                Re-run with critique
+                Critique my edit
               </Button>
             )}
             {actions.map((a) => (
