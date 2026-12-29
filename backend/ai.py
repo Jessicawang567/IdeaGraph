@@ -7,6 +7,7 @@ import os
 
 import anthropic
 from pydantic import BaseModel, ValidationError
+from typing import TypeVar
 
 DEFAULT_MODEL = "claude-haiku-5-5"
 
@@ -22,6 +23,20 @@ class Replies(BaseModel):
     cards: list[Reply]
 
 
+class Step(BaseModel):
+    """One step of an action plan, as Claude writes it."""
+
+    text: str
+    time: str
+
+
+class Steps(BaseModel):
+    steps: list[Step]
+
+
+Shape = TypeVar("Shape", bound=BaseModel)
+
+
 class AIError(Exception):
     """A problem worth showing to the visitor, with the HTTP status to send."""
 
@@ -33,6 +48,15 @@ class AIError(Exception):
 
 async def ask_claude(prompt: str, api_key: str) -> list[Reply]:
     """Send one prompt and return the cards Claude wrote."""
+    return (await _ask(prompt, api_key, Replies)).cards
+
+
+async def ask_for_steps(prompt: str, api_key: str) -> list[Step]:
+    """Send one prompt and return the steps Claude wrote."""
+    return (await _ask(prompt, api_key, Steps)).steps
+
+
+async def _ask(prompt: str, api_key: str, shape: type[Shape]) -> Shape:
     try:
         async with anthropic.AsyncAnthropic(api_key=api_key, timeout=60.0) as client:
             response = await client.messages.parse(
@@ -40,7 +64,7 @@ async def ask_claude(prompt: str, api_key: str) -> list[Reply]:
                 max_tokens=4000,
                 output_config={"effort": "low"},
                 messages=[{"role": "user", "content": prompt}],
-                output_format=Replies,
+                output_format=shape,
             )
     except anthropic.AuthenticationError:
         raise AIError(401, "Claude didn't accept that API key. Check it and try again.") from None
@@ -54,11 +78,11 @@ async def ask_claude(prompt: str, api_key: str) -> list[Reply]:
         raise AIError(502, "Claude couldn't run that request. Check that your account has credit.") from None
     except anthropic.APIConnectionError:
         raise AIError(502, "Couldn't reach Claude. Try again soon.") from None
-    except (ValidationError, ValueError):
+    except (ValidationError, ValueError, TypeError):
         raise AIError(502, "Claude's reply couldn't be read. Try again.") from None
 
     if response.stop_reason == "refusal":
-        raise AIError(422, "Claude declined to answer that one. Try rewording the card.")
+        raise AIError(422, "Claude declined to answer that one. Try rewording your cards.")
     if response.parsed_output is None:
         raise AIError(502, "Claude's reply was cut short. Try again.")
-    return response.parsed_output.cards
+    return response.parsed_output

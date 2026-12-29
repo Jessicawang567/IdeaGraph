@@ -13,14 +13,16 @@ import ReactFlow, {
 
 import { IdeaNode } from "@/components/IdeaNode";
 import { KeyDialog } from "@/components/KeyDialog";
+import { PlanDialog } from "@/components/PlanDialog";
 import { Sidebar } from "@/components/Sidebar";
 import { Toolbar } from "@/components/Toolbar";
 import { EmptyState } from "@/components/EmptyState";
 import { ToastProvider, useToast } from "@/components/Toast";
-import { generateChildren } from "@/lib/api";
+import { generateChildren, generatePlan } from "@/lib/api";
 import { demoChildren } from "@/lib/demo";
 import { CARD_WIDTH, ancestorsOf, branchInfo, descendantsOf, makeRoom, placeChildren, removeBranch, tidy } from "@/lib/graph";
-import { KEY, downloadGraph, loadSaved, parseGraph, saveLocal } from "@/lib/storage";
+import { outline, samplePlan, tickStep } from "@/lib/plan";
+import { KEY, downloadGraph, downloadPlan, loadSaved, parseGraph, saveLocal } from "@/lib/storage";
 import type { ActionKind, Graph, IdeaNodeData, NodeAction, RawNode } from "@/lib/types";
 import { useHistory } from "@/lib/useHistory";
 import { uid } from "@/lib/utils";
@@ -64,6 +66,15 @@ function InnerApp() {
   // The visitor's key lives only here, in memory. Never save it.
   const [apiKey, setApiKey] = React.useState("");
   const [keyOpen, setKeyOpen] = React.useState(false);
+  const [planOpen, setPlanOpen] = React.useState(false);
+  const [planBusy, setPlanBusy] = React.useState(false);
+  const [planProblem, setPlanProblem] = React.useState("");
+  // The plan that "Make a new plan" just replaced, so it can be brought back.
+  const [oldPlan, setOldPlan] = React.useState<Graph["plan"]>();
+  // Goes up when a different map is opened, so a late plan can't land on it.
+  const mapNumber = React.useRef(0);
+  const planOpenNow = React.useRef(false);
+  planOpenNow.current = planOpen;
 
   // The latest values, for work that finishes after a wait.
   const latest = React.useRef({ graph, loading });
@@ -236,6 +247,43 @@ function InnerApp() {
     [topic, apiKey, change, toast, showCards]
   );
 
+  const makePlan = async () => {
+    const g = latest.current.graph;
+    const cards = outline(g.nodes);
+    setPlanProblem("");
+    const unsaved = g.nodes.some((n) => {
+      const draft = drafts.current.get(n.id)?.trim();
+      return draft && draft !== n.text;
+    });
+    if (unsaved) {
+      setPlanProblem("You're still editing a card. Close this and save the card first.");
+      return;
+    }
+    if (cards.length === 0) {
+      setPlanProblem("Write something on a card first.");
+      return;
+    }
+    const map = mapNumber.current;
+    setPlanBusy(true);
+    // The message window sits behind the plan, so problems show inside it while it's open.
+    const tell = (text: string) => (planOpenNow.current ? setPlanProblem(text) : toast.error(text));
+    try {
+      const steps = apiKey ? await generatePlan(g.topic, cards, apiKey) : samplePlan(g.nodes);
+      const used = new Set(g.nodes.map((n) => n.id));
+      if (map !== mapNumber.current || !latest.current.graph.nodes.some((n) => used.has(n.id))) {
+        tell("You switched to a different map, so the plan wasn't added.");
+        return;
+      }
+      setOldPlan(planOpenNow.current ? latest.current.graph.plan : undefined);
+      change((cur) => ({ ...cur, plan: { steps, ...(!apiKey && { sample: true }) } }));
+      if (!planOpenNow.current) toast.info("Your action plan is ready.");
+    } catch (e) {
+      tell(e instanceof Error ? e.message : "Something went wrong. Try again.");
+    } finally {
+      setPlanBusy(false);
+    }
+  };
+
   const handleToggleCollapse = React.useCallback(
     (id: string) =>
       change((cur) => ({
@@ -354,6 +402,7 @@ function InnerApp() {
   }, [change, showCards]);
 
   const reset = React.useCallback(() => {
+    mapNumber.current++;
     change(makeSeed);
     offerUndo("Started over.");
     showCards();
@@ -366,6 +415,7 @@ function InnerApp() {
         toast.error("That file isn't an IdeaGraph file.");
         return;
       }
+      mapNumber.current++;
       change(() => opened);
       offerUndo(`Opened ${file.name}.`);
       showCards();
@@ -393,6 +443,11 @@ function InnerApp() {
           }}
           onDownload={() => downloadGraph(graph)}
           onOpenFile={openFile}
+          onPlan={() => {
+            setPlanProblem("");
+            setOldPlan(undefined);
+            setPlanOpen(true);
+          }}
           onKey={() => setKeyOpen(true)}
         />
         <div className="relative flex-1 min-h-0">
@@ -437,6 +492,26 @@ function InnerApp() {
           {raw.length === 0 && <EmptyState onSeed={addRoot} />}
         </div>
       </div>
+      {planOpen && (
+        <PlanDialog
+          topic={topic}
+          plan={graph.plan}
+          live={!!apiKey}
+          busy={planBusy}
+          problem={planProblem}
+          onMake={makePlan}
+          onBringBack={
+            oldPlan &&
+            (() => {
+              change((cur) => ({ ...cur, plan: oldPlan }));
+              setOldPlan(undefined);
+            })
+          }
+          onTick={(i) => change((cur) => tickStep(cur, i))}
+          onDownload={() => graph.plan && downloadPlan(topic, graph.plan)}
+          onClose={() => setPlanOpen(false)}
+        />
+      )}
       {keyOpen && (
         <KeyDialog
           live={!!apiKey}

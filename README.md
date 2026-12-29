@@ -6,6 +6,7 @@ Turn one rough idea into a map of questions, comments and new ideas, with AI hel
 
 - **Branch ideas on a canvas.** Each card is one thought. Expand it, critique it, answer it or explore an alternative.
 - **AI adds, never overwrites.** New cards appear under yours, and AI cards are marked.
+- **Turn it into an action plan.** Get a short list of steps to tick off, then copy or download it.
 - **Nothing gets lost.** Every change can be undone, and your graph saves in your browser as you work.
 - **Take it with you.** Download a graph as a file and open it again later.
 - **Try it for free.** Demo mode uses prepared sample replies. Add your own Claude API key for real ones.

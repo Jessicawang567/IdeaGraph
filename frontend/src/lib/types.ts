@@ -30,9 +30,23 @@ export interface RawNode {
   sample?: boolean;
 }
 
+export interface PlanStep {
+  text: string;
+  /** Roughly how long it takes, in words. */
+  time?: string;
+  done?: boolean;
+}
+
+export interface Plan {
+  steps: PlanStep[];
+  /** Made from the cards without AI. */
+  sample?: boolean;
+}
+
 export interface Graph {
   topic: string;
   nodes: RawNode[];
+  plan?: Plan;
 }
 
 export interface IdeaNodeData {

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Download, FolderOpen, KeyRound, LayoutGrid, Plus, Redo2, RotateCcw, Undo2 } from "lucide-react";
+import { Download, FolderOpen, KeyRound, LayoutGrid, ListChecks, Plus, Redo2, RotateCcw, Undo2 } from "lucide-react";
 import { Button } from "./Button";
 
 interface Props {
@@ -15,6 +15,7 @@ interface Props {
   onTidy: () => void;
   onDownload: () => void;
   onOpenFile: (file: File) => void;
+  onPlan: () => void;
   onKey: () => void;
 }
 
@@ -61,6 +62,9 @@ export function Toolbar(p: Props) {
       </div>
       <Button variant="secondary" onClick={p.onAddRoot}>
         <Plus className="h-4 w-4" /> New idea
+      </Button>
+      <Button variant="primary" onClick={p.onPlan}>
+        <ListChecks className="h-4 w-4" /> Action plan
       </Button>
       <Button variant="secondary" onClick={p.onKey}>
         <KeyRound className="h-4 w-4" /> {p.live ? "Live AI" : "Demo mode"}

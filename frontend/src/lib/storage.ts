@@ -1,7 +1,23 @@
-import type { Graph, NodeKind, RawNode } from "./types";
+import { planText } from "./plan";
+import type { Graph, NodeKind, Plan, RawNode } from "./types";
 
 export const KEY = "ideagraph:v1";
 const KINDS: NodeKind[] = ["user", "ai-question", "ai-comment", "ai-content"];
+
+/** A saved plan, or nothing if it can't be read: the cards matter more. */
+function parsePlan(data: unknown): Plan | undefined {
+  const { steps, sample } = (data ?? {}) as { steps?: unknown; sample?: unknown };
+  if (!Array.isArray(steps) || steps.length === 0) return undefined;
+  if (!steps.every((s) => s && typeof s.text === "string" && s.text.trim())) return undefined;
+  return {
+    steps: steps.map((s) => ({
+      text: s.text,
+      ...(typeof s.time === "string" && s.time && { time: s.time }),
+      ...(s.done === true && { done: true }),
+    })),
+    ...(sample === true && { sample: true }),
+  };
+}
 
 /** Check data from a file or the browser. Returns null if it isn't a graph. */
 export function parseGraph(data: unknown): Graph | null {
@@ -9,7 +25,7 @@ export function parseGraph(data: unknown): Graph | null {
   // The first version of the app kept its graph under "default".
   const source = "nodes" in data ? data : (data as { default?: unknown }).default;
   if (!source || typeof source !== "object") return null;
-  const { nodes, topic } = source as { nodes?: unknown; topic?: unknown };
+  const { nodes, topic, plan: savedPlan } = source as { nodes?: unknown; topic?: unknown; plan?: unknown };
   if (!Array.isArray(nodes)) return null;
 
   const ids = new Set<string>();
@@ -53,7 +69,8 @@ export function parseGraph(data: unknown): Graph | null {
     }
     path.forEach((id) => safe.add(id));
   }
-  return { topic: typeof topic === "string" ? topic : "", nodes: clean };
+  const plan = parsePlan(savedPlan);
+  return { topic: typeof topic === "string" ? topic : "", nodes: clean, ...(plan && { plan }) };
 }
 
 export function loadSaved(): Graph | null {
@@ -74,14 +91,18 @@ export function saveLocal(graph: Graph): boolean {
   }
 }
 
-export function downloadGraph(graph: Graph): void {
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(graph, null, 2)], { type: "application/json" })
-  );
-  const name = graph.topic.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
+function download(topic: string, ending: string, content: string, type: string): void {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const name = topic.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 50).replace(/^-|-$/g, "");
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${name || "ideagraph"}.json`;
+  a.download = `${name || "ideagraph"}${ending}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+export const downloadGraph = (graph: Graph) =>
+  download(graph.topic, ".json", JSON.stringify(graph, null, 2), "application/json");
+
+export const downloadPlan = (topic: string, plan: Plan) =>
+  download(topic, "-plan.md", planText(topic, plan), "text/markdown");

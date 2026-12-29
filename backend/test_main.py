@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 import ai
 import main
-from ai import AIError, Replies, Reply
+from ai import AIError, Replies, Reply, Step, Steps
 
 client = TestClient(main.app)
 KEY = {"X-Claude-Key": "test-key"}
@@ -100,6 +100,72 @@ def test_every_action_has_instructions():
         assert main.build_prompt(main.GenerateRequest(**body(action=action)))
 
 
+# --- Action plan ------------------------------------------------------------
+
+
+def plan_body(**changes):
+    cards = [
+        {"kind": "user", "text": "A bike library", "depth": 0},
+        {"kind": "ai-question", "text": "Who is it for?", "depth": 1},
+    ]
+    return {"topic": "Cycling", "cards": cards, **changes}
+
+
+@pytest.fixture
+def fake_steps(monkeypatch):
+    state = {"reply": [Step(text="Ask three neighbours", time="1 hour")], "calls": []}
+
+    async def fake(prompt, api_key):
+        state["calls"].append((prompt, api_key))
+        if isinstance(state["reply"], Exception):
+            raise state["reply"]
+        return state["reply"]
+
+    monkeypatch.setattr(main, "ask_for_steps", fake)
+    return state
+
+
+def test_plan_uses_the_whole_map_and_the_visitors_key(fake_steps):
+    r = client.post("/api/plan", json=plan_body(), headers=KEY)
+    assert r.json() == {"steps": [{"text": "Ask three neighbours", "time": "1 hour"}]}
+    prompt, key = fake_steps["calls"][0]
+    assert key == "test-key"
+    assert "- USER_IDEA: A bike library\n  - QUESTION: Who is it for?" in prompt
+
+
+def test_plan_without_a_key_never_calls_claude(fake_steps, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "owner-key")
+    assert client.post("/api/plan", json=plan_body()).status_code == 401
+    assert fake_steps["calls"] == []
+
+
+@pytest.mark.parametrize(
+    "cards",
+    [
+        [],
+        [{"kind": "user", "text": "  ", "depth": 0}],
+        [{"kind": "user", "text": "x" * 5000, "depth": 0}] * 21,
+    ],
+)
+def test_empty_or_huge_maps_are_refused(fake_steps, cards):
+    assert client.post("/api/plan", json=plan_body(cards=cards), headers=KEY).status_code == 422
+    assert fake_steps["calls"] == []
+
+
+def test_odd_plans_are_cleaned_up(fake_steps):
+    fake_steps["reply"] = [Step(text="  ", time="1 min")] + [Step(text=f" Step {i} ", time="") for i in range(20)]
+    steps = client.post("/api/plan", json=plan_body(), headers=KEY).json()["steps"]
+    assert [s["text"] for s in steps] == [f"Step {i}" for i in range(8)]
+
+
+def test_plan_problems_are_clear(fake_steps):
+    fake_steps["reply"] = []
+    assert client.post("/api/plan", json=plan_body(), headers=KEY).status_code == 502
+    fake_steps["reply"] = AIError(429, "Too many requests")
+    r = client.post("/api/plan", json=plan_body(), headers=KEY)
+    assert (r.status_code, r.json()["detail"]) == (429, "Too many requests")
+
+
 # --- ai.py, with the network replaced -------------------------------------
 
 
@@ -158,6 +224,21 @@ def test_claude_problems_become_clear_errors(monkeypatch, response, status):
     assert r.status_code == status
     assert isinstance(r.json()["detail"], str)
     assert "test-key" not in r.text
+
+
+def test_full_plan_request_to_claude(monkeypatch):
+    reply = Steps(steps=[Step(text="Ask three neighbours", time="1 hour")]).model_dump_json()
+    use_network(monkeypatch, lambda request: httpx2.Response(200, json=message(reply)))
+    r = client.post("/api/plan", json=plan_body(), headers=KEY)
+    assert r.json() == {"steps": [{"text": "Ask three neighbours", "time": "1 hour"}]}
+
+
+@pytest.mark.parametrize(
+    "text", ["not json", "[]", '{"steps": "none"}', '{"steps": [{"text": 5}]}', '{"steps": []}', '{"cards": []}']
+)
+def test_broken_plans_from_claude(monkeypatch, text):
+    use_network(monkeypatch, lambda request: httpx2.Response(200, json=message(text)))
+    assert client.post("/api/plan", json=plan_body(), headers=KEY).status_code == 502
 
 
 def test_no_connection(monkeypatch):

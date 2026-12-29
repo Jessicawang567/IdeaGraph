@@ -7,6 +7,7 @@ A canvas where a rough idea grows into a graph of cards. React Flow frontend, sm
 - `frontend/src/lib/graph.ts`: card placement and tree helpers (pure functions, tested)
 - `frontend/src/lib/useHistory.ts`: undo and redo
 - `frontend/src/lib/storage.ts`: autosave in the browser, open and download files
+- `frontend/src/lib/plan.ts`: the action plan: sample steps and export text
 - `frontend/src/lib/demo.ts`: sample replies for visitors without an API key
 - `backend/main.py`: the web API and the prompts
 - `backend/ai.py`: the only file that calls Claude
