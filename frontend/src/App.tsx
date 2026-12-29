@@ -18,7 +18,7 @@ import { Sidebar } from "@/components/Sidebar";
 import { Toolbar } from "@/components/Toolbar";
 import { EmptyState } from "@/components/EmptyState";
 import { ToastProvider, useToast } from "@/components/Toast";
-import { generateChildren, generatePlan } from "@/lib/api";
+import { generateChildren, generatePlan, wakeServer } from "@/lib/api";
 import { demoChildren } from "@/lib/demo";
 import { CARD_WIDTH, ancestorsOf, branchInfo, descendantsOf, makeRoom, placeChildren, removeBranch, tidy } from "@/lib/graph";
 import { outline, samplePlan, tickStep } from "@/lib/plan";
@@ -448,7 +448,10 @@ function InnerApp() {
             setOldPlan(undefined);
             setPlanOpen(true);
           }}
-          onKey={() => setKeyOpen(true)}
+          onKey={() => {
+            wakeServer();
+            setKeyOpen(true);
+          }}
         />
         <div className="relative flex-1 min-h-0">
           <ReactFlow

@@ -9,7 +9,7 @@ fi
 PY="$PWD/backend/.venv/bin/python"
 [ -x "$PY" ] || PY="$PWD/backend/.venv/Scripts/python.exe" # Windows
 
-"$PY" -m pip install --quiet -r backend/requirements.txt
+"$PY" -m pip install --quiet -r backend/requirements-dev.txt
 [ -d frontend/node_modules ] || (cd frontend && npm install)
 
 trap 'kill $(jobs -p) 2>/dev/null || true' EXIT

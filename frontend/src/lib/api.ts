@@ -7,6 +7,9 @@ export interface GeneratedChild { kind: NodeKind; text: string }
 
 const BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/+$/, "");
 
+/** The free server sleeps when unused. Waking it early makes the first live reply faster. */
+export const wakeServer = () => void fetch(`${BASE}/api/health`).catch(() => {});
+
 /** Send one request to our server. The key goes with this request only and is not kept. */
 async function post(path: string, payload: unknown, apiKey: string, tooLong: string) {
   let res: Response;

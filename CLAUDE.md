@@ -11,6 +11,7 @@ A canvas where a rough idea grows into a graph of cards. React Flow frontend, sm
 - `frontend/src/lib/demo.ts`: sample replies for visitors without an API key
 - `backend/main.py`: the web API and the prompts
 - `backend/ai.py`: the only file that calls Claude
+- `render.yaml`: hosting. Visitors' keys go to `VITE_API_BASE`, so it must always be our own server
 
 ## Commands
 - Backend (in `backend/`): `.venv\Scripts\python.exe -m uvicorn main:app --port 8000`

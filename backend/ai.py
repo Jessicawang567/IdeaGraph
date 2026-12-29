@@ -78,7 +78,7 @@ async def _ask(prompt: str, api_key: str, shape: type[Shape]) -> Shape:
         raise AIError(502, "Claude couldn't run that request. Check that your account has credit.") from None
     except anthropic.APIConnectionError:
         raise AIError(502, "Couldn't reach Claude. Try again soon.") from None
-    except (ValidationError, ValueError, TypeError):
+    except (ValidationError, ValueError, TypeError, AttributeError):
         raise AIError(502, "Claude's reply couldn't be read. Try again.") from None
 
     if response.stop_reason == "refusal":

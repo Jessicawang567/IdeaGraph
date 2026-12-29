@@ -100,6 +100,31 @@ def test_every_action_has_instructions():
         assert main.build_prompt(main.GenerateRequest(**body(action=action)))
 
 
+def test_oversized_requests_are_refused_before_parsing(fake_claude):
+    chunks = (b"[" + b"{}," * 100_000 for _ in range(1000))  # no Content-Length
+    r = client.post("/api/generate", content=chunks, headers={**KEY, "Origin": "http://localhost:5173"})
+    assert r.status_code == 413
+    assert r.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_the_largest_allowed_map_fits_in_any_language(fake_claude):
+    branch = [{"kind": "user", "text": "🚲" * 4900}] * 20
+    assert client.post("/api/generate", json=body(descendants=branch), headers=KEY).status_code == 200
+
+
+def test_too_much_text_in_a_branch_is_refused(fake_claude):
+    branch = [{"kind": "user", "text": "x" * 5000}] * 21
+    r = client.post("/api/generate", json=body(descendants=branch), headers=KEY)
+    assert r.status_code == 422 and "too long" in r.json()["detail"]
+    assert fake_claude["calls"] == []
+
+
+def test_errors_do_not_send_the_text_back():
+    r = client.post("/api/generate", json=body(node_text="private " * 1000), headers=KEY)
+    assert r.status_code == 422
+    assert "private" not in r.text and isinstance(r.json()["detail"], list)
+
+
 # --- Action plan ------------------------------------------------------------
 
 

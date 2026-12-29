@@ -2,6 +2,8 @@
 
 Turn one rough idea into a map of questions, comments and new ideas, with AI helping you branch out.
 
+![An idea about a bike library branching into a question, ideas and a comment](docs/screenshots/map.jpg)
+
 ## What it does
 
 - **Branch ideas on a canvas.** Each card is one thought. Expand it, critique it, answer it or explore an alternative.
@@ -10,6 +12,10 @@ Turn one rough idea into a map of questions, comments and new ideas, with AI hel
 - **Nothing gets lost.** Every change can be undone, and your graph saves in your browser as you work.
 - **Take it with you.** Download a graph as a file and open it again later.
 - **Try it for free.** Demo mode uses prepared sample replies. Add your own Claude API key for real ones.
+
+![The action plan made from that map, with five steps to tick off](docs/screenshots/action-plan.jpg)
+
+The pictures show demo mode, so the replies are samples.
 
 ## Your API key
 
@@ -46,6 +52,14 @@ Then open http://localhost:5173. Demo mode works without the backend.
 cd backend && .venv/Scripts/python -m pytest
 cd frontend && npm test
 ```
+
+## How it was made
+
+Claude Code agents wrote most of this version. I set the goals and limits, tried the result and approved each stage. One agent built each part and a different one reviewed it before it was saved. The project rules and the reviewer's instructions are in `CLAUDE.md` and `.claude/agents/`.
+
+## Hosting
+
+`render.yaml` sets up both halves on Render's free plan. The page is always on. The server for live AI sleeps when nobody uses it, so the first live reply can take about a minute.
 
 ## Built with
 

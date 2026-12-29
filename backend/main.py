@@ -7,7 +7,9 @@ import os
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from typing import Literal, Optional
 
@@ -17,6 +19,44 @@ load_dotenv()
 
 app = FastAPI(title="IdeaGraph")
 
+MAX_BODY = 500_000  # bytes: room for MAX_MAP characters in any language
+
+
+class LimitBody:
+    """Refuse oversized requests before they are parsed, so one can't use up the memory."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        body = b""
+        more = True
+        while more:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            body += message.get("body", b"")
+            more = message.get("more_body", False)
+            if len(body) > MAX_BODY:
+                refusal = JSONResponse({"detail": "That's too much text to send at once."}, 413)
+                return await refusal(scope, receive, send)
+
+        sent = False
+
+        async def replay():
+            nonlocal sent
+            if sent:
+                return await receive()
+            sent = True
+            return {"type": "http.request", "body": body, "more_body": False}
+
+        await self.app(scope, replay, send)
+
+
+app.add_middleware(LimitBody)
+# Added last so it runs first: the page can then read every reply, refusals included.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -27,6 +67,14 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type", "X-Claude-Key"],
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request, error: RequestValidationError) -> JSONResponse:
+    """Say which fields are wrong without sending the visitor's text back."""
+    problems = [{"loc": e["loc"], "msg": e["msg"]} for e in error.errors()[:5]]
+    return JSONResponse({"detail": problems}, 422)
+
 
 NodeKind = Literal["user", "ai-question", "ai-comment", "ai-content"]
 
@@ -49,6 +97,7 @@ ActionKind = Literal[
 
 
 MAX_TEXT = 5000
+MAX_MAP = 100_000  # characters in all cards of one request
 
 
 class ContextCard(BaseModel):
@@ -186,6 +235,8 @@ async def generate(
     key = visitor_key(x_claude_key)
     if not req.node_text.strip():
         raise HTTPException(422, "Write something on the card first.")
+    if sum(len(c.text) for c in req.ancestors + req.descendants) > MAX_MAP:
+        raise HTTPException(422, "That's too long to send. Shorten the card or its branch.")
 
     try:
         replies = await ask_claude(build_prompt(req), key)
@@ -212,7 +263,6 @@ async def generate(
 # ---------------------------------------------------------------------------
 
 MAX_STEPS = 8
-MAX_MAP = 100_000  # characters in all cards together
 
 
 class PlanCard(ContextCard):
