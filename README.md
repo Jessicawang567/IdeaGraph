@@ -1,33 +1,78 @@
 # IdeaGraph
 
-Turn one rough idea into a map of questions, comments and new ideas, with AI helping you branch out.
+**Turn one rough idea into a map, then into a plan.** Write a thought on a card, branch it into questions, comments and new ideas with AI, and finish with steps you can tick off.
 
 **[Try it live → jessicawang567-ideagraph.onrender.com](https://jessicawang567-ideagraph.onrender.com)**
+<sub>Free to try, with no account or API key.</sub>
 
-![An idea about a bike library branching into a question, ideas and a comment](docs/screenshots/map.jpg)
+![Demo: an idea for a bike library is typed on a card, branches into a question, an idea and a comment, and becomes an action plan with two steps ticked off](docs/screenshots/demo.gif)
 
-## What it does
+---
 
-- **Branch ideas on a canvas.** Each card is one thought. Expand it, critique it, answer it or explore an alternative.
-- **AI adds, never overwrites.** New cards appear under yours, and AI cards are marked.
-- **Turn it into an action plan.** Get a short list of steps to tick off, then copy or download it.
-- **Nothing gets lost.** Every change can be undone, and your graph saves in your browser as you work.
-- **Take it with you.** Download a graph as a file and open it again later.
-- **Try it for free.** Demo mode uses prepared sample replies. Add your own Claude API key for real ones.
+## What you can do
 
-![The action plan made from that map, with five steps to tick off](docs/screenshots/action-plan.jpg)
+- **Branch any thought.** Ask for questions, critiques, answers or alternatives. New cards appear under yours and never replace them.
+- **Turn the map into an action plan.** Get a short list of steps with rough times to tick off, copy or download.
+- **Change your mind.** Adding, editing, moving and deleting can all be undone.
+- **Pick up where you left off.** Your map saves in your browser as you work, and you can download it as a file.
+- **Use real AI if you want it.** Demo mode gives prepared samples. Add your own Claude API key for replies about your idea.
 
-The pictures show demo mode, so the replies are samples.
+| The map | The action plan |
+|---|---|
+| ![A map with seven cards about a bike library, neatly spaced under the main idea](docs/screenshots/map.png) | ![An action plan with five steps, two of them ticked](docs/screenshots/action-plan.png) |
 
-## Your API key
+<sub>The pictures show demo mode, so the replies are samples.</sub>
 
-The key stays in the page's memory until you refresh. It passes through the backend with each request to reach Claude, and is never saved or logged. You pay Anthropic for what you use.
+---
+
+## How it works
+
+```mermaid
+flowchart LR
+    B["Browser<br/>React + TypeScript<br/>map, undo, autosave, demo mode"] -- "only for live AI,<br/>with the visitor's key" --> A["FastAPI server<br/>checks and prompts"]
+    A --> C["Claude API"]
+```
+
+The browser does almost everything. The server's only job is to turn a card or a map into a prompt, send it to Claude and check the reply.
+
+## Design choices
+
+**Why is there a demo mode?** Most visitors won't have an API key, and paying for everyone's AI use wasn't an option. Demo mode lets anyone try the whole app for free. Every sample is labelled, so nobody mistakes it for a real reply.
+
+**Why are API keys never saved?** A key can spend someone's money. It stays in the page's memory, goes to the server with one request at a time and is forgotten on refresh. The server doesn't store or log it, and has no key of its own.
+
+**Why save maps in the browser?** There are no accounts to create and no database of people's ideas to protect. The trade-off is that a map stays on one device unless you download it.
+
+**Why do cards place themselves?** Replies vary in length, so fixed spacing made cards overlap. New cards now use the measured height of the cards around them and take the nearest free space.
+
+## Problems found and fixed
+
+These came up while testing and reviewing the app.
+
+| Problem | Fix |
+|---|---|
+| An old tab could overwrite newer work when it closed | A tab only saves its own changes, and open tabs stay in sync |
+| Dragging several cards filled the undo history with tiny steps | One drag is now one undo step |
+| A summary could hide a card while someone was typing on it, losing the text | Unfinished text is kept until it's saved or cancelled |
+| A 5 MB request could use over 600 MB of the server's memory | Requests over 500 KB are refused before they're read as data |
+| The sample plan told people to answer questions they had already answered | It now checks which cards have replies |
+
+---
 
 ## Run it on your computer
 
 You need Python 3.11 or newer and Node.js 22.12 or newer.
 
-Backend, in one terminal:
+```bash
+./run.sh
+```
+
+On Windows, use Git Bash. Then open http://localhost:5173.
+
+<details>
+<summary>Start each half yourself</summary>
+
+Server, in one terminal:
 
 ```bash
 cd backend
@@ -36,7 +81,7 @@ python -m venv .venv
 .venv/Scripts/python -m uvicorn main:app --port 8000
 ```
 
-Frontend, in a second terminal:
+Page, in a second terminal:
 
 ```bash
 cd frontend
@@ -44,27 +89,24 @@ npm install
 npm run dev
 ```
 
-Or run `./run.sh` (in Git Bash on Windows) to do all of this at once.
+Demo mode works without the server. Optional settings are in `.env.example`.
 
-Then open http://localhost:5173. Demo mode works without the backend.
+</details>
 
-## Tests
+### Tests
+
+There are 81 automated tests. Claude is always faked in them, so they need no key and cost nothing.
 
 ```bash
 cd backend && .venv/Scripts/python -m pytest
 cd frontend && npm test
 ```
 
-## How it was made
-
-Claude Code agents wrote most of this version. I set the goals and limits, tried the result and approved each stage. One agent built each part and a different one reviewed it before it was saved. The project rules and the reviewer's instructions are in `CLAUDE.md` and `.claude/agents/`.
-
-## Hosting
-
-`render.yaml` sets up both halves on Render's free plan. The page is always on. The server for live AI sleeps when nobody uses it, so the first live reply can take about a minute. After a merge, choose Manual Deploy on Render to update the site.
-
 ## Built with
 
-React, TypeScript, React Flow, Tailwind CSS and Vite on the front. FastAPI and the Anthropic SDK on the back.
+| Part | Tools | Hosted on |
+|---|---|---|
+| Page | React 18, TypeScript, React Flow, Tailwind CSS, Vite | Render static site |
+| Server | Python, FastAPI, Anthropic SDK | Render web service |
 
-Optional settings are listed in `.env.example`. Set `VITE_API_BASE` when building the frontend if the backend runs at another address.
+`render.yaml` sets up both on Render's free plan. The page is always on. The server sleeps when nobody uses it, so the first live AI reply can take about a minute. After a merge, choose Manual Deploy on Render to update the site.
